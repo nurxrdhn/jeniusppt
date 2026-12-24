@@ -3,3 +3,12 @@ dist
 .env
 .vscode
 .DS_Store
+
+# Android build products and private signing material
+android/.gradle/
+android/**/build/
+android/local.properties
+*.jks
+*.p12
+.env.*
+!.env.example

@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "online.jeniusppt.app",
+      "sha256_cert_fingerprints": [
+        "2E:BB:27:9E:04:D1:17:E3:24:6F:9E:80:F8:28:01:E2:04:16:70:B1:93:FE:FD:EA:E3:21:3B:A4:19:DE:C8:60"
+      ]
+    }
+  }
+]

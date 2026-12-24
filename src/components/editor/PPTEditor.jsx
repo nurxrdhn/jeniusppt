@@ -821,30 +821,19 @@ export default function PPTEditor({ material, updateMaterial }) {
       <main className="slide-stage">
         <header className="powerpoint-titlebar"><span>JP</span><b>{material.title || "Presentasi tanpa judul"}</b><small>JeniusPPT Editor</small></header>
         <nav ref={mobileRibbonRef} className="mobile-ribbon-tabs" aria-label="Menu editor slide di HP">
-          {[["home","Beranda"],["insert","Sisipkan"],["elements","Elemen"]].map(([key,label]) => (
-            <button
-              key={key}
-              type="button"
-              className={ribbonTab === key ? "active" : ""}
-              aria-pressed={ribbonTab === key}
-              onClick={() => { setRibbonTab(key); setMobileRibbonMore(false); }}
-            >
-              {label}
-            </button>
-          ))}
+          <div className="jp-ribbon-label"><b>Alat editor</b><small>{ribbonTab}</small></div>
           <div className="mobile-ribbon-more">
             <button
               type="button"
-              className={["file","draw","transition","slideshow","record","review","view","help"].includes(ribbonTab) ? "active" : ""}
+              className="jp-ribbon-menu-button" aria-label="Semua menu editor"
               aria-expanded={mobileRibbonMore}
               onClick={() => setMobileRibbonMore((value) => !value)}
             >
               <MoreHorizontal size={17} />
-              Lainnya
             </button>
             {mobileRibbonMore && (
               <div className="mobile-ribbon-menu" role="menu">
-                {[["file","Berkas"],["draw","Gambar"],["transition","Animasi"],["slideshow","Peragaan"],["record","Rekam"],["review","Tinjau"],["view","Tampilan"],["help","Bantuan"]].map(([key,label]) => (
+                {[["file","Berkas"],["home","Beranda"],["insert","Sisipkan"],["draw","Gambar"],["elements","Elemen"],["transition","Animasi"],["slideshow","Peragaan"],["record","Rekam"],["review","Tinjau"],["view","Tampilan"],["help","Bantuan"]].map(([key,label]) => (
                   <button
                     key={key}
                     type="button"

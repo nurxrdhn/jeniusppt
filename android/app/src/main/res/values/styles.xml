@@ -1,0 +1,11 @@
+<resources>
+ <string name="asset_statements">[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"web","site":"https://www.jeniusppt.online"}},{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"web","site":"https://jeniusppt.vercel.app"}}]</string>
+ <style name="JPTheme" parent="android:style/Theme.Material.NoActionBar">
+  <item name="android:windowBackground">#14050A</item>
+  <item name="android:fontFamily">sans</item>
+  <item name="android:statusBarColor">#14050A</item>
+  <item name="android:navigationBarColor">#14050A</item>
+  <item name="android:windowLightStatusBar">false</item>
+  <item name="android:colorAccent">#DE1527</item>
+ </style>
+</resources>

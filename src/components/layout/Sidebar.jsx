@@ -1,6 +1,7 @@
 import {
   ArrowUpDown,
   BarChart3,
+  Crown,
   BookOpen,
   BookOpenCheck,
   FolderOpen,
@@ -24,6 +25,7 @@ const menu = [
   ["question_bank", BookOpenCheck, "Bank Soal"],
   ["guide", BookOpen, "Panduan & Tutorial"],
   ["feedback", MessageSquareHeart, "Saran & Kritik"],
+  ["subscription", Crown, "Berlangganan"],
   ["settings", Settings, "Pengaturan"],
 ];
 export default function Sidebar({
@@ -46,15 +48,16 @@ export default function Sidebar({
         aria-label="Tutup menu"
       />
       <aside className={`sidebar ${open ? "sidebar-open" : "sidebar-closed"}`}>
-        <button className="sidebar-close" onClick={onClose}>
+        <button className="sidebar-close" onClick={onClose} aria-label="Tutup navigasi">
           <X size={20} />
         </button>
         <div className="sidebar-brand logo-only">
           <div className="brand-icon-shell">
             <JeniusMark className="brand-logo" />
           </div>
+          <div className="jp-brand-name"><strong>JeniusPPT</strong><small>Learning Studio</small></div>
         </div>
-        <nav className="side-menu">
+        <nav className="side-menu" data-lenis-prevent>
           {menu.map(([key, Icon, label]) => (
             <button
               key={key}

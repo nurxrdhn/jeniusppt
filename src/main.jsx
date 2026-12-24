@@ -1,6 +1,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
+import { BrandRuntime } from "./components/ui/BrandSplash.jsx";
 import AppErrorBoundary from "./components/ui/AppErrorBoundary.jsx";
 import "./styles/global.css";
 import "./styles/fresh-orange.css";
@@ -34,9 +35,10 @@ import "./styles/experience-v8-33.css";
 import "./styles/experience-v8-34.css";
 import "./styles/experience-v8-35.css";
 import "./styles/experience-v8-41.css";
+import "./styles/jenius-v2.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <AppErrorBoundary><App /></AppErrorBoundary>
+    <AppErrorBoundary><BrandRuntime><App /></BrandRuntime></AppErrorBoundary>
   </React.StrictMode>,
 );

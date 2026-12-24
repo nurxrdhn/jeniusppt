@@ -1,0 +1,11 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'online.jeniusppt.app'
+ compileSdk 35
+ defaultConfig { applicationId 'online.jeniusppt.app'; minSdk 24; targetSdk 34; versionCode 200; versionName '2.0.0' }
+ sourceSets.main.manifest.srcFile 'src/main/AndroidManifest.gradle.xml'
+ compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+ signingConfigs { release { if(System.getenv('JP_KEYSTORE')&&System.getenv('JP_STOREPASS')){storeFile file(System.getenv('JP_KEYSTORE'));storePassword System.getenv('JP_STOREPASS');keyAlias 'jeniusppt';keyPassword System.getenv('JP_STOREPASS')} } }
+ buildTypes { release { minifyEnabled false; if(System.getenv('JP_KEYSTORE')&&System.getenv('JP_STOREPASS'))signingConfig signingConfigs.release } }
+}
+dependencies { implementation 'androidx.browser:browser:1.8.0' }

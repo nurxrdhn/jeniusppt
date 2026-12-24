@@ -1,9 +1,12 @@
 import React from "react";
+import {motion,useReducedMotion} from "motion/react";
+import JeniusMark from "../ui/JeniusMark";
 import {
   Bell,
   CheckCheck,
   Code2,
   Menu,
+  MoreVertical,
   Monitor,
   Moon,
   Paintbrush,
@@ -19,6 +22,7 @@ export default function Topbar({
   onCreate,
   onImportCode,
   onMenu,
+  onNavigate,
   notifications = [],
   markAllRead,
   theme,
@@ -29,6 +33,12 @@ export default function Topbar({
   const [open, setOpen] = React.useState(false);
   const [customizeOpen, setCustomizeOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
+  const [compactOpen,setCompactOpen] = React.useState(false);
+  const toolsRef=React.useRef(null);
+  const compactTrigger=React.useRef(null);
+  const reduced=useReducedMotion();
+  React.useEffect(()=>{if(!compactOpen)return;const outside=e=>{if(!toolsRef.current?.contains(e.target)&&!compactTrigger.current?.contains(e.target))setCompactOpen(false)};const key=e=>{if(e.key==="Escape"){setCompactOpen(false);compactTrigger.current?.focus()}};document.addEventListener("pointerdown",outside);document.addEventListener("keydown",key);return()=>{document.removeEventListener("pointerdown",outside);document.removeEventListener("keydown",key)}},[compactOpen]);
+  const findMenu=[["dashboard","Dashboard"],["workspace","Workspace"],["materials","Materi"],["files","Impor & Ekspor"],["participants","Peserta"],["analytics","Analitik"],["trash","Tempat Sampah"],["question_bank","Bank Soal"],["guide","Panduan & Tutorial"],["feedback","Saran & Kritik"],["subscription","Berlangganan"],["settings","Pengaturan"]].filter(([,name])=>query.trim()&&name.toLowerCase().includes(query.toLowerCase()));
   const accents = [
     ["#ff641e", "Oranye"], ["#2563eb", "Biru"], ["#0f766e", "Toska"],
     ["#16a34a", "Hijau"], ["#ca8a04", "Emas"], ["#ea580c", "Jingga"],
@@ -37,17 +47,20 @@ export default function Topbar({
   const unread = notifications.filter((item) => !item.read).length;
   return (
     <header className="topbar">
-      <button className="hamburger-button" onClick={onMenu}>
+      <button className="hamburger-button" onClick={onMenu} aria-label="Buka navigasi">
         <Menu size={21} />
       </button>
       <div className="topbar-title">
-        <span>JeniusPPT</span>
+        <span className="jp-topbar-brand"><JeniusMark className="jp-topbar-logo"/> JeniusPPT</span>
         <h1>{title}</h1>
       </div>
+      <button ref={compactTrigger} className="jp-more-button jp-topbar-trigger" type="button" aria-label="Opsi toolbar" aria-expanded={compactOpen} onClick={()=>setCompactOpen(v=>!v)}><MoreVertical size={22}/>{unread>0&&<i className="jp-alert-dot"/>}</button>
+      <motion.div ref={toolsRef} className={"jp-topbar-tools "+(compactOpen?"jp-tools-open":"")} initial={false} animate={compactOpen&&!reduced?{opacity:1,y:0}:undefined} transition={{duration:.2}}>
       <div className="topbar-search">
         <Search size={17} />
         <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari materi, peserta, atau menu..." />
         {query ? <button onClick={() => setQuery("")} aria-label="Hapus pencarian"><X size={15}/></button> : <kbd>Ctrl K</kbd>}
+        {findMenu.length>0&&<div className="jp-search-results">{findMenu.map(([id,name])=><button key={id} onClick={()=>{onNavigate?.(id);setQuery("");setCompactOpen(false)}}><Search size={15}/>{name}</button>)}</div>}
       </div>
       <div className="notification-wrap">
         <button
@@ -97,17 +110,17 @@ export default function Topbar({
       <div className="display-controls">
         <button
           className="icon-button"
-          onClick={() => setCustomizeOpen(true)}
+          onClick={() => {setCustomizeOpen(true);setCompactOpen(false)}}
           title="Kustomisasi tampilan"
         >
           <Palette size={18} />
         </button>
       </div>
-      <button className="secondary-button topbar-code" onClick={onImportCode}>
+      <button className="secondary-button topbar-code" onClick={()=>{setCompactOpen(false);onImportCode?.()}}>
         <Code2 size={18} />
         Buat dari Kode
       </button>
-      <button className="primary-button topbar-create" onClick={onCreate}>
+      <button className="primary-button topbar-create" onClick={()=>{setCompactOpen(false);onCreate?.()}}>
         <Plus size={18} />
         Buat Materi
       </button>
@@ -118,6 +131,7 @@ export default function Topbar({
           <div>{user?.name?.[0] || "G"}</div>
         )}
       </div>
+      </motion.div>
       {customizeOpen && (
         <div className="customize-backdrop" onMouseDown={() => setCustomizeOpen(false)}>
           <aside className="customize-panel" onMouseDown={(event) => event.stopPropagation()}>
@@ -156,7 +170,7 @@ export default function Topbar({
                 </button>
               ))}
             </div>
-            <button className="customize-reset" onClick={() => { onTheme("light"); onAccent("#ff641e"); }}>Kembalikan ke bawaan</button>
+            <button className="customize-reset" onClick={() => { onTheme("light"); onAccent("#de1527"); }}>Kembalikan ke bawaan</button>
           </aside>
         </div>
       )}

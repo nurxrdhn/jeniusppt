@@ -23,6 +23,8 @@ import {
 } from "lucide-react";
 
 import OpeningLogin from "./components/auth/OpeningLogin";
+import CompactActions from "./components/ui/CompactActions";
+import SubscriptionPlans from "./components/dashboard/SubscriptionPlans";
 import Sidebar from "./components/layout/Sidebar";
 import Topbar from "./components/layout/Topbar";
 import StudentPlayer from "./components/student/StudentPlayer";
@@ -147,7 +149,7 @@ export default function App() {
   );
   const [viewMode] = useState("auto");
   const [accent, setAccent] = useState(
-    () => localStorage.getItem("jeniusppt-accent") || "#ff641e",
+    () => localStorage.getItem("jeniusppt-accent") || "#de1527",
   );
   const [cloudReady, setCloudReady] = useState(false);
   const stateRef = useRef(state);
@@ -192,22 +194,7 @@ export default function App() {
     root.setProperty("--fresh-line", `color-mix(in srgb, ${accent} 23%, transparent)`);
     root.setProperty("--fresh-glow", `color-mix(in srgb, ${accent} 25%, transparent)`);
     const icon = document.querySelector('link[rel="icon"]');
-    if (icon) {
-      const mark = new Image();
-      mark.onload = () => {
-        const canvas = document.createElement("canvas");
-        canvas.width = 128;
-        canvas.height = 128;
-        const context = canvas.getContext("2d");
-        context.fillStyle = accent;
-        context.beginPath();
-        context.roundRect(0, 0, 128, 128, 26);
-        context.fill();
-        context.drawImage(mark, 13, 13, 102, 102);
-        icon.href = canvas.toDataURL("image/png");
-      };
-      mark.src = "/brand/jeniusppt-mark.png";
-    }
+    if (icon) icon.href = "/jeniusppt-icon.png";
   }, [accent]);
   useEffect(() => {
     localStorage.removeItem("jeniusppt-view");
@@ -216,11 +203,12 @@ export default function App() {
   }, [viewMode]);
 
   useEffect(() => {
-    const syncDevice = () => setSidebarOpen(window.innerWidth > 860);
-    window.addEventListener("resize", syncDevice);
+    const media = window.matchMedia("(min-width: 861px)");
+    const syncDevice = () => setSidebarOpen(media.matches);
+    media.addEventListener("change", syncDevice);
     window.addEventListener("orientationchange", syncDevice);
     return () => {
-      window.removeEventListener("resize", syncDevice);
+      media.removeEventListener("change", syncDevice);
       window.removeEventListener("orientationchange", syncDevice);
     };
   }, []);
@@ -769,7 +757,7 @@ export default function App() {
   }
 
   const title =
-    page === "dashboard"
+    page === "subscription" ? "Berlangganan" : page === "dashboard"
       ? "Dashboard"
       : page === "materials"
         ? "Materi"
@@ -808,6 +796,7 @@ export default function App() {
           onCreate={createMaterial}
           onImportCode={() => setShowCodeImport(true)}
           onMenu={() => setSidebarOpen((open) => !open)}
+          onNavigate={setPage}
           notifications={state.notifications || []}
           markAllRead={() =>
             setState((old) => ({
@@ -823,6 +812,8 @@ export default function App() {
           accent={accent}
           onAccent={setAccent}
         />
+
+        {page === "subscription" && <SubscriptionPlans user={user} />}
 
         {page === "dashboard" && (
           <Dashboard
@@ -1108,6 +1099,7 @@ function Materials({
                 </span>
               </div>
 
+              <CompactActions className="jp-material-actions" label={"Opsi materi "+m.title}>
               <div className="material-state-grid">
                 <section className="material-state draft-state">
                   <header><span>DRAFT</span><small>Ruang kerja</small></header>
@@ -1126,6 +1118,7 @@ function Materials({
                 </section>
               </div>
               <button className="material-delete danger" onClick={() => deleteMaterial(m)}><Trash2 size={16} />Hapus materi</button>
+              </CompactActions>
             </article>
           ))}
         </div>
@@ -1257,7 +1250,7 @@ function Participants({
             Pantau identitas, progres, dan nilai peserta dari seluruh materi.
           </p>
         </div>
-        <div className="report-actions">
+        <CompactActions className="jp-report-compact" label="Opsi laporan peserta"><div className="report-actions">
           <button className="participant-delete-selected" onClick={() => removeSelected(filtered.filter((item, index) => selectedRows.includes(item.id || `row-${index}`)))} disabled={!selectedRows.length}><Trash2 size={17}/>Hapus dipilih</button>
           <button className="participant-delete-all" onClick={() => removeSelected(filtered)} disabled={!filtered.length}><Trash2 size={17}/>Hapus semua</button>
           <button onClick={() => downloadReport("excel")}>
@@ -1268,7 +1261,7 @@ function Participants({
             <FileText size={17} />
             Export PDF
           </button>
-        </div>
+        </div></CompactActions>
       </div>
       <div className="participant-summary">
         <div>

@@ -1,0 +1,6 @@
+{
+  "version": "2.0.0",
+  "build": "2026-12-24",
+  "base": "73f65ece74c1d1fc2142690d16d6b892b65903ba",
+  "platform": "web+twa"
+}

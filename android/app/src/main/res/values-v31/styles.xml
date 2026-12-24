@@ -1,0 +1,11 @@
+<resources>
+ <style name="JPTheme" parent="android:style/Theme.Material.NoActionBar">
+  <item name="android:windowBackground">#14050A</item>
+  <item name="android:windowSplashScreenBackground">#14050A</item>
+  <item name="android:windowSplashScreenAnimatedIcon">@drawable/jp_logo</item>
+  <item name="android:statusBarColor">#14050A</item>
+  <item name="android:navigationBarColor">#14050A</item>
+  <item name="android:windowLightStatusBar">false</item>
+  <item name="android:fontFamily">sans</item>
+ </style>
+</resources>
