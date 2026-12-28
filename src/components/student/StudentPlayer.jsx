@@ -1,35 +1,87 @@
-import { useEffect, useState } from "react";
-import { getPublishedMaterial } from "../../services/materialService";
+import { useEffect, useRef, useState } from "react";
+import { getPublishedMaterialFresh } from "../../services/materialService";
+import { deadlineMs, startMs, dateText } from "../../utils/studentTiming";
 import {
   saveStudentEntry,
   saveStudentResult,
 } from "../../services/studentService";
 import MediaPlayer from "../ui/MediaPlayer";
-import { scaledTextStyle } from "../../utils/fonts";
+import { mobileRatio, mobileHeightFactor } from "../../utils/mobileLessonLayout";
+import ResultReceipt from "./ResultReceipt";
+import "../../styles/student-v46.css";
+import { scaledTextStyle, loadWebFont } from "../../utils/fonts";
 import SolidSelect from "../ui/SolidSelect";
 
-export default function StudentPlayer() {
+export default function StudentPlayer({previewMaterial=null,previewTarget=null}={}) {
+  const preview=!!previewMaterial;
+  const previewMode=previewTarget?.mode||"form";
+  const previewStudent={name:"Contoh peserta",gender:"",className:previewMaterial?.className||"Kelas"};
   const code = decodeURIComponent(
     window.location.pathname.split("/play/")[1] || "",
   );
-  const [material, setMaterial] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [material, setMaterial] = useState(previewMaterial);
+  const [loading, setLoading] = useState(!preview);
 
-  const [student, setStudent] = useState(null);
+  const [student, setStudent] = useState(preview&&previewMode!=="form"?previewStudent:null);
   const [entryId, setEntryId] = useState(null);
   const [resultSaved, setResultSaved] = useState(false);
-  const [mode, setMode] = useState("form");
-  const [slideIndex, setSlideIndex] = useState(0);
-  const [quizIndex, setQuizIndex] = useState(0);
+  const [mode, setMode] = useState(preview?previewMode:"form");
+  const [resultId,setResultId]=useState(null);
+  const [startedAt,setStartedAt]=useState(null),[finishedAt,setFinishedAt]=useState(null);
+  const [slideIndex, setSlideIndex] = useState(previewMode==="slide"?previewTarget?.index||0:0);
+  const [quizIndex, setQuizIndex] = useState(previewMode==="quiz"?previewTarget?.index||0:0);
   const [picked, setPicked] = useState(null);
   const [answers, setAnswers] = useState([]);
   const [formError, setFormError] = useState("");
   const [timeLeft, setTimeLeft] = useState(0);
+  const [clock,setClock]=useState(Date.now);
+  const [entryBusy,setEntryBusy]=useState(false);
+  const [resultError,setResultError]=useState("");
+  const [resultBusy,setResultBusy]=useState(false);
+  const [retryResult,setRetryResult]=useState(0);
+  const [accessError,setAccessError]=useState("");
+  const resultLock=useRef(false),entryLock=useRef(false);
+  const currentDeadline=deadlineMs(material),currentStart=startMs(material);
+  const closed=!preview&&currentDeadline!==null&&clock>=currentDeadline;
+  const tooEarly=!preview&&currentStart!==null&&clock<currentStart;
+  useEffect(()=>{const t=setInterval(()=>setClock(Date.now()),1000);return()=>clearInterval(t)},[]);
+  async function verifyAccess(){
+    if(preview)return previewMaterial;
+    const fresh=await getPublishedMaterialFresh(code);
+    if(!fresh)throw new Error("Materi belum dipublikasikan atau tidak tersedia.");
+    const now=Date.now(),until=deadlineMs(fresh),from=startMs(fresh);
+    setMaterial(old=>old?{...old,availableUntil:fresh.availableUntil||"",availableFrom:fresh.availableFrom||"",accessDeadlineMs:until,accessStartMs:from}:fresh);
+    setClock(now);
+    if(from!==null&&now<from)throw new Error("Materi belum mulai tersedia.");
+    if(until!==null&&now>=until)throw new Error("Batas waktu pengerjaan sudah berakhir.");
+    return fresh;
+  }
+  async function refreshAccess(){
+    try{await verifyAccess();setAccessError("");setFormError("");}
+    catch(e){setAccessError(e.code==="permission-denied"?"Materi tidak tersedia atau batas waktu sudah berakhir.":e.message||"Akses belum tersedia.");}
+  }
+  useEffect(()=>{
+    if(preview||mode!=="result"||!student||!material||!entryId||resultSaved||resultLock.current)return;
+    if(closed||tooEarly){setResultError("Batas waktu tidak mengizinkan pengiriman hasil.");return;}
+    resultLock.current=true;setResultBusy(true);setResultError("");
+    const q=material.questions||[],correctCount=answers.filter(a=>a?.correct).length,score=q.length?Math.round(correctCount/q.length*100):0;
+    (async()=>{
+      try{
+        await verifyAccess();
+        const savedTime=Date.now();
+        const id=await saveStudentResult({entryId,shareCode:code,materialId:material.id,materialTitle:material.title,student,answers,score,correctCount,totalQuestions:q.length,instructorName:material.instructorName||material.certificateSigner||"",subject:material.subject||"",receiptStartedAtMs:startedAt,receiptFinishedAtMs:savedTime});
+        setResultId(id);setFinishedAt(savedTime);setResultSaved(true);
+      }catch(e){setResultError(e.code==="permission-denied"?"Hasil ditolak: tenggat berakhir atau akses ditutup.":e.message||"Hasil belum tersimpan. Coba lagi.");}
+      finally{resultLock.current=false;setResultBusy(false);}
+    })();
+  },[mode,entryId,retryResult,resultSaved]);
+
 
   useEffect(() => {
+    if(preview)return;
     async function load() {
       try {
-        const online = await getPublishedMaterial(code);
+        const online = await getPublishedMaterialFresh(code);
         if (online) {
           setMaterial(online);
           localStorage.setItem(
@@ -40,10 +92,15 @@ export default function StudentPlayer() {
         }
       } catch (e) {
         console.error(e);
+        if(e.code==="permission-denied")setAccessError("Materi belum tersedia atau batas waktu pengerjaan telah berakhir.");
       }
 
       const saved = localStorage.getItem(`jeniusppt_package_${code}`);
-      setMaterial(saved ? JSON.parse(saved) : null);
+      try{
+        const cached=saved?JSON.parse(saved):null;
+        setMaterial(cached);
+        if(cached&&(deadlineMs(cached)!==null||startMs(cached)!==null))setAccessError("Periksa koneksi atau batas waktu materi. Akses daring perlu diverifikasi.");
+      }catch{setMaterial(null);}
       setLoading(false);
     }
 
@@ -51,7 +108,8 @@ export default function StudentPlayer() {
   }, [code]);
 
   useEffect(() => {
-    if (mode !== "quiz" || picked !== null) return undefined;
+    if (mode !== "quiz" || picked !== null || closed || tooEarly || accessError) return undefined;
+    if(preview){setTimeLeft(Math.max(5,Number(material?.questions?.[quizIndex]?.timer||15)));return;}
     const question = material?.questions?.[quizIndex];
     const seconds = Math.max(5, Number(question?.timer || 15));
     setTimeLeft(seconds);
@@ -78,7 +136,9 @@ export default function StudentPlayer() {
       });
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [mode, quizIndex, material, picked]);
+  }, [mode, quizIndex, material?.questions, picked, closed, tooEarly, accessError]);
+
+  useEffect(()=>{for(const slide of material?.slides||[]){for(const style of [slide.titleStyle,slide.bodyStyle,...(slide.elements||[]).map(e=>e.style)])if(style?.fontFamily)loadWebFont(style.fontFamily)}},[material?.slides]);
 
   if (loading) {
     return (
@@ -92,14 +152,17 @@ export default function StudentPlayer() {
     return (
       <main className="student-clean">
         <section className="student-box">
-          <h1>Materi tidak ditemukan</h1>
-          <p>Link siswa belum aktif atau materi belum dipublish.</p>
+          <h1>{accessError?"Materi tidak tersedia":"Materi tidak ditemukan"}</h1>
+          <p>{accessError||"Link siswa belum aktif atau materi belum dipublish."}</p>
+          <button onClick={refreshAccess}>Periksa kembali</button>
         </section>
       </main>
     );
   }
 
   const slides = material.slides || [];
+  const mobileClass="student-clean jp46-lesson"+(preview?" jp46-local-preview":"");
+  const mobileStyle={"--jp-mobile-ratio":mobileRatio(material.slideSize),"--jp-mobile-card-factor":mobileHeightFactor(material.slideSize)};
   const questions = material.questions || [];
   const currentSlide = slides[slideIndex];
   const currentQuiz = questions[quizIndex];
@@ -116,12 +179,14 @@ export default function StudentPlayer() {
       : score === passingScore
         ? material.equalMessage || "Lulus sesuai nilai minimum"
         : material.failMessage || "Belum memenuhi nilai minimum";
-  const now = Date.now();
-  const notStarted =
-    material.availableFrom && now < new Date(material.availableFrom).getTime();
-  const hasEnded =
-    material.availableUntil &&
-    now > new Date(material.availableUntil).getTime();
+  if ((closed || tooEarly || accessError) && !resultSaved && !(mode==="result"&&resultBusy)) {
+    return <main className="student-clean"><section className="student-box">
+      <h1>{closed?"Waktu pengerjaan berakhir":tooEarly?"Materi belum tersedia":"Akses perlu diverifikasi"}</h1>
+      <p>{closed?"Batas pengerjaan: "+dateText(currentDeadline):tooEarly?"Tersedia mulai "+dateText(currentStart):accessError}</p>
+      <p>Jika pengajar memberikan waktu tambahan, periksa kembali tanpa memuat ulang halaman ini.</p>
+      <button onClick={refreshAccess}>Periksa kembali</button>
+    </section></main>;
+  }
 
   function normalizeAnswer(q) {
     if (q.type === "truefalse")
@@ -240,28 +305,17 @@ export default function StudentPlayer() {
   }
 
   if (mode === "form") {
-    if (notStarted || hasEnded)
-      return (
-        <main className="student-clean">
-          <section className="student-box">
-            <h1>Materi belum tersedia</h1>
-            <p>
-              {notStarted
-                ? `Materi dapat dibuka mulai ${new Date(material.availableFrom).toLocaleString("id-ID")}.`
-                : `Batas pengerjaan berakhir pada ${new Date(material.availableUntil).toLocaleString("id-ID")}.`}
-            </p>
-          </section>
-        </main>
-      );
     return (
-      <main className="student-clean">
-        <section className="student-box">
+      <main className={mobileClass} style={mobileStyle}>
+        <section className="student-box jp46-frame jp46-form-frame">
           <h1>{material.title}</h1>
           <p>Isi data terlebih dahulu untuk mulai belajar.</p>
 
           <form
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault();
+              if(entryLock.current)return;
+              if(preview){setStudent(previewStudent);setMode(slides.length?"slide":questions.length?"quiz":"result");return;}
               const f = new FormData(e.currentTarget);
               const studentData = {
                 name: f.get("name"),
@@ -285,42 +339,38 @@ export default function StudentPlayer() {
                 );
                 return;
               }
-              localStorage.setItem(attemptKey, String(used + 1));
-              setFormError("");
-
-              setStudent(studentData);
-              setMode("slide");
-
-              saveStudentEntry({
-                shareCode: code,
-                materialId: material.id,
-                materialTitle: material.title,
-                student: studentData,
-              })
-                .then((id) => setEntryId(id))
-                .catch((err) => console.error("Gagal simpan siswa:", err));
+              entryLock.current=true;setEntryBusy(true);setFormError("");
+              try{
+                const fresh=await verifyAccess();
+                if(fresh.accessCode&&accessInput!==String(fresh.accessCode).trim())throw new Error("Kode akses telah berubah.");
+                if(fresh.attemptLimit>0&&used>=fresh.attemptLimit)throw new Error("Batas percobaan sudah tercapai.");
+                const id=await saveStudentEntry({shareCode:code,materialId:material.id,materialTitle:material.title,student:studentData});
+                localStorage.setItem(attemptKey,String(used+1));setEntryId(id);setStartedAt(Date.now());setStudent(studentData);setMode(slides.length?"slide":questions.length?"quiz":"result");
+              }catch(err){setFormError(err.code==="permission-denied"?"Akses tidak tersedia atau batas waktu berakhir.":err.message||"Tidak dapat memulai materi. Periksa koneksi.");}
+              finally{entryLock.current=false;setEntryBusy(false);}
             }}
           >
-            <input name="name" placeholder="Nama siswa" required />
+            <input name="name" placeholder="Nama siswa" required defaultValue={preview?previewStudent.name:undefined}/>
 
-            <SolidSelect name="gender" required>
+            <SolidSelect name="gender" required defaultValue={preview?"Laki-laki":undefined}>
               <option value="">Jenis kelamin</option>
               <option value="Laki-laki">Laki-laki</option>
               <option value="Perempuan">Perempuan</option>
             </SolidSelect>
 
-            <input name="className" placeholder="Nama kelas" required />
+            <input name="className" placeholder="Nama kelas" required defaultValue={preview?previewStudent.className:undefined}/>
 
             {material.accessCode && (
               <input
                 name="accessCode"
                 placeholder="Kode akses materi"
+                defaultValue={preview?material.accessCode:undefined}
                 required
               />
             )}
             {formError && <div className="error-box">{formError}</div>}
 
-            <button>Mulai Materi</button>
+            <button disabled={entryBusy}>{entryBusy?"Memeriksa akses…":"Mulai Materi"}</button>
           </form>
         </section>
       </main>
@@ -329,7 +379,7 @@ export default function StudentPlayer() {
 
   if (mode === "slide") {
     return (
-      <main className="student-clean">
+      <main className={mobileClass} style={mobileStyle}>
         <section className="student-presentation">
           <header className="student-session-bar">
             <span><b>{student.name}</b><small>{student.className}</small></span>
@@ -337,7 +387,7 @@ export default function StudentPlayer() {
           </header>
         <div
           key={`student-slide-${slideIndex}`}
-          className={`student-slide-clean transition-${currentSlide?.transition || "fade"}`}
+          className={`student-slide-clean jp46-frame transition-${currentSlide?.transition || "fade"}`}
           style={{
             aspectRatio: `${material.slideSize?.width || 1920} / ${material.slideSize?.height || 1080}`,
             animationDuration: `${currentSlide?.duration || 700}ms`,
@@ -363,9 +413,11 @@ export default function StudentPlayer() {
               top: `${currentSlide?.titleBox?.y ?? 12}%`,
               width: `${currentSlide?.titleBox?.w ?? 84}%`,
               height: `${currentSlide?.titleBox?.h ?? 20}%`,
+              display: currentSlide?.titleBox?.hidden?"none":undefined,
+              zIndex:20+(currentSlide?.layerOrder?.indexOf("__title")??0),
             }}
           >
-            {currentSlide?.title || material.title}
+            {currentSlide?.title ?? material.title}
           </h1>
           <p
             className="positioned-body"
@@ -383,11 +435,11 @@ export default function StudentPlayer() {
               top: `${currentSlide?.bodyBox?.y ?? 36}%`,
               width: `${currentSlide?.bodyBox?.w ?? 84}%`,
               height: `${currentSlide?.bodyBox?.h ?? 42}%`,
+              display: currentSlide?.bodyBox?.hidden?"none":undefined,
+              zIndex:20+(currentSlide?.layerOrder?.indexOf("__body")??1),
             }}
           >
-            {currentSlide?.body ||
-              currentSlide?.content ||
-              "Materi belum memiliki isi."}
+            {currentSlide?.body ?? currentSlide?.content ?? "Materi belum memiliki isi."}
           </p>
 
           <div className="free-elements-layer preview-elements">
@@ -405,7 +457,7 @@ export default function StudentPlayer() {
                     item.type === "shape" ? item.background : "transparent",
                   transform: `rotate(${item.rotation || 0}deg)`,
                   opacity: item.opacity ?? 1,
-                  zIndex: 20 + layerIndex,
+                  zIndex: 20 + (currentSlide?.layerOrder?.includes(item.id)?currentSlide.layerOrder.indexOf(item.id):layerIndex+2),
                   ...(item.type === "text"
                     ? scaledTextStyle(
                         item.style || {
@@ -463,8 +515,8 @@ export default function StudentPlayer() {
       : currentQuiz?.options || [];
 
     return (
-      <main className="student-clean">
-        <section className="student-box">
+      <main className={mobileClass} style={mobileStyle}>
+        <section className="student-box jp46-frame jp46-question-frame">
           <div className={`quiz-timer-bar ${timeLeft <= 5 ? "ending" : ""}`}>
             <span>Soal {quizIndex + 1} dari {questions.length}</span>
             <b>{timeLeft} detik</b>
@@ -532,25 +584,13 @@ export default function StudentPlayer() {
     );
   }
 
-  if (!resultSaved && student) {
-    setResultSaved(true);
-    saveStudentResult({
-      entryId,
-      shareCode: code,
-      materialId: material.id,
-      materialTitle: material.title,
-      student,
-      answers,
-      score,
-      correctCount,
-      totalQuestions: questions.length,
-    }).catch((err) => console.error("Gagal simpan skor:", err));
-  }
-
   return (
-    <main className="student-clean">
-      <section className="student-box center">
+    <main className={mobileClass} style={mobileStyle}>
+      <section className="student-box center jp46-frame jp46-result-frame">
         <h1>Skor Kamu</h1>
+        {resultBusy&&<p>Memverifikasi dan menyimpan hasil…</p>}
+        {resultError&&<div className="error-box">{resultError}<button onClick={()=>{setRetryResult(n=>n+1)}}>Coba simpan lagi</button></div>}
+        {resultSaved&&<p>Hasil berhasil tersimpan.</p>}{preview&&<p>Preview hasil — tidak disimpan.</p>}
         <div className="score-clean">{score}</div>
         <p>
           {correctCount} benar dari {questions.length} soal
@@ -565,15 +605,19 @@ export default function StudentPlayer() {
           {resultMessage}
         </p>
 
-        {material.certificateEnabled && score >= passingScore && (
+        {resultSaved&&resultId&&!preview&&<ResultReceipt id={resultId} student={student} material={material} score={score} correct={correctCount} total={questions.length} startedAt={startedAt} finishedAt={finishedAt}/>}
+        {preview&&<div className="jp46-receipt-preview">Bukti hasil JPG tersedia setelah hasil peserta tersimpan.</div>}
+        {material.certificateEnabled && score >= passingScore && resultSaved && (
           <button className="certificate-button" onClick={downloadCertificate}>
             Download Sertifikat PDF
           </button>
         )}
 
         <button
+          disabled={resultBusy}
           onClick={() => {
-            setMode("slide");
+            if(resultSaved&&!preview){window.location.href=`/play/${code}`;return;}
+            setMode(slides.length?"slide":questions.length?"quiz":"result");
             setSlideIndex(0);
             setQuizIndex(0);
             setPicked(null);
@@ -585,6 +629,7 @@ export default function StudentPlayer() {
 
         <button
           onClick={() => {
+            if(preview){setMode("form");setSlideIndex(0);setQuizIndex(0);setPicked(null);setAnswers([]);return;}
             window.location.href = `/play/${code}`;
           }}
         >

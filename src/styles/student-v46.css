@@ -1,0 +1,38 @@
+/* One shared participant component for Android preview and phone browser. */
+@media(max-width:900px){
+ body .jp46-lesson.student-clean{box-sizing:border-box!important;min-height:100dvh!important;min-width:0!important;width:100%!important;padding:12px!important;display:flex!important;align-items:flex-start!important;justify-content:center!important;background:#f6f7fa!important;color:#23212a!important}
+ body .jp46-lesson.jp46-local-preview{min-height:0!important;padding:0 0 12px!important}
+ body .jp46-lesson .student-presentation{width:min(calc(100vw - 24px),560px)!important;max-width:min(calc(100vw - 24px),560px)!important;min-width:0!important;margin:0 auto!important;gap:9px!important}
+ body .jp46-lesson .jp46-frame{width:min(calc(100vw - 24px),560px)!important;max-width:min(calc(100vw - 24px),560px)!important;min-width:0!important;margin:0 auto!important;box-sizing:border-box!important;border:0!important;border-radius:14px!important}
+ body .jp46-lesson .student-slide-clean.jp46-frame{height:auto!important;aspect-ratio:var(--jp-mobile-ratio,1920 / 3240)!important;min-height:0!important;max-height:none!important;padding:0!important;container-type:inline-size;overflow:hidden!important;background-size:cover!important;background-position:center!important;box-shadow:0 5px 18px #25212b14!important}
+ body .jp46-lesson .student-slide-clean.jp46-frame :is(.positioned-title,.positioned-body,.free-element.text){font-size:var(--jp-mobile-font-size,5cqw)!important;letter-spacing:var(--jp-mobile-letter-spacing,0cqw)!important;font-family:var(--jp-slide-font,Arial,sans-serif)!important;line-height:inherit;white-space:pre-wrap!important;overflow-wrap:break-word!important;padding:0!important;margin:0!important;box-sizing:border-box!important}
+ body .jp46-lesson .student-box.jp46-frame{min-height:calc(min(calc(100vw - 24px),560px) * var(--jp-mobile-card-factor,1.6875))!important;height:auto!important;background:#fff!important;padding:16px!important;color:#23212a!important;display:flex!important;flex-direction:column!important;gap:12px!important;align-items:stretch!important;justify-content:flex-start!important;box-shadow:0 4px 18px #25212b10!important}
+ body .jp46-lesson .student-box h1{font-size:20px!important;font-weight:750!important;color:#23212a!important;line-height:1.35!important;margin:0!important;overflow-wrap:anywhere}
+ body .jp46-lesson .student-box p{font-size:13px!important;line-height:1.45!important;margin:0!important;color:#716d79!important}
+ body .jp46-lesson .student-box form{margin:5px 0 0!important;gap:10px!important}
+ body .jp46-lesson .student-box form input,body .jp46-lesson .student-box form .solid-select-trigger{min-height:49px!important;border-radius:11px!important;font-size:14px!important;color:#25212a!important;background:#fff!important;border:1px solid #e1dde4!important;padding:10px 12px!important;box-shadow:none!important;width:100%!important}
+ body .jp46-lesson .student-box form>button,body .jp46-lesson .student-box.center>button,body .jp46-lesson .student-nav button,body .jp46-lesson .answer-info button{min-height:45px!important;border-radius:11px!important;background:#d41437!important;color:#fff!important;border:0!important;padding:10px!important;font-size:13px!important;font-weight:750!important;box-shadow:none!important}
+ body .jp46-lesson .quiz-options-clean{display:grid!important;grid-template-columns:1fr!important;gap:9px!important;margin:0!important}
+ body .jp46-lesson .quiz-options-clean button{box-sizing:border-box!important;min-height:57px!important;color:#25212a!important;background:#fff!important;border:1px solid #e4dfe6!important;border-radius:12px!important;padding:10px!important;font-size:14px!important;font-weight:650!important;white-space:normal!important;text-align:left!important;overflow-wrap:anywhere;box-shadow:none!important;opacity:1!important}
+ body .jp46-lesson .quiz-options-clean button b{flex:0 0 30px!important;min-width:30px!important;height:30px!important;border-radius:9px!important;display:grid!important;place-items:center!important;background:#f7edf1!important;color:#b91436!important}
+ body .jp46-lesson .quiz-options-clean button.right{background:#e5f8eb!important;border-color:#79c68e!important;color:#15753f!important}
+ body .jp46-lesson .quiz-options-clean button.wrong{background:#ffe6ea!important;border-color:#e58492!important;color:#a42037!important}
+ body .jp46-lesson .quiz-timer-bar{margin:0!important;border-radius:10px!important;padding:10px!important;font-size:12px!important}
+ body .jp46-lesson .answer-info{margin:0!important;padding:10px!important;border-radius:12px!important}
+ body .jp46-lesson .student-session-bar{margin:0!important;padding:9px 12px!important;min-height:44px!important;border-radius:11px!important}
+ body .jp46-lesson .student-presentation .student-nav{width:100%!important;gap:8px!important}
+ body .jp46-lesson .student-presentation .student-nav button{flex:1!important;min-width:0!important}
+ body .jp46-lesson .student-box .score-clean{font-size:66px!important;line-height:1.1!important;margin:8px 0!important;color:#d41437!important}
+}
+/* Result receipt is available irrespective of the certificate setting. */
+.jp46-receipt{border:1px solid #ebd6dc;border-radius:14px;padding:12px;display:grid;gap:9px;background:#fff7f9;color:#27232d;text-align:left;min-width:0}
+.jp46-receipt-info{display:flex;align-items:center;gap:9px}.jp46-receipt-icon{width:41px;height:41px;flex:0 0 41px;display:grid;place-items:center;color:#d41437;background:#ffe5eb;border-radius:12px}.jp46-receipt-info>div:nth-child(2){flex:1;min-width:0;display:grid;gap:3px}.jp46-receipt-info b{font-size:14px}.jp46-receipt-info small{font-size:11px;color:#776e79;line-height:1.35}
+.jp46-receipt-qr{width:65px;height:65px;flex:0 0 65px;background:white;padding:2px;border-radius:4px;overflow:hidden}.jp46-receipt-qr canvas{width:100%!important;height:100%!important}
+body .jp46-receipt button.jp46-download{display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-height:45px!important;background:#d41437!important;color:white!important;border:0!important;border-radius:11px!important;font-size:13px!important}
+.jp46-receipt-id{font-size:10px;color:#776e79;overflow-wrap:anywhere}.jp46-receipt-preview{padding:12px;border:1px dashed #dbb7c0;border-radius:10px;font-size:12px;color:#805867}
+
+/* Keep the save action visible and distinct from the navigation/optional certificate. */
+body .student-box .jp46-receipt{width:100%;box-sizing:border-box;text-align:left;}
+body .student-box .jp46-receipt .jp46-download{width:100%;min-height:48px!important;}
+body .student-box .jp46-receipt-qr{box-sizing:border-box;}
+body .student-box .jp46-receipt-id{word-break:break-word;}

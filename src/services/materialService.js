@@ -1,4 +1,4 @@
-import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
+import { doc, getDoc, getDocFromServer, setDoc, serverTimestamp } from "firebase/firestore";
 import { db } from "../firebase/config";
 import { uploadDataAsset } from "./mediaService";
 
@@ -187,4 +187,9 @@ export async function getPublishedMaterial(shareCode) {
   const snap = await getDoc(doc(db, "publishedMaterials", shareCode));
   if (!snap.exists()) return null;
   return snap.data();
+}
+
+export async function getPublishedMaterialFresh(shareCode){
+ const snap=await getDocFromServer(doc(db,"publishedMaterials",shareCode));
+ return snap.exists()?snap.data():null;
 }

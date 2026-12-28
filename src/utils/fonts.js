@@ -145,6 +145,8 @@ export function textStyle(style = {}, fallbackColor = "#ffffff") {
     "--jp-slide-font": resolvedFont,
     "--jp-slide-color": resolvedColor,
     fontSize: `${style.fontSize || 32}px`,
+    "--jp-mobile-font-size": `${(Number(style.fontSize)||32)/640*100}cqw`,
+    "--jp-mobile-letter-spacing": `${(Number(style.letterSpacing)||0)/640*100}cqw`,
     fontWeight: style.bold ? 700 : style.fontWeight || 400,
     fontStyle: style.italic ? "italic" : "normal",
     textDecoration: style.underline ? "underline" : "none",

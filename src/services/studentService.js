@@ -38,8 +38,9 @@ export async function saveStudentResult({
   score,
   correctCount,
   totalQuestions,
+  instructorName, subject, receiptStartedAtMs, receiptFinishedAtMs,
 }) {
-  await addDoc(collection(db, "studentResults"), {
+  const ref=await addDoc(collection(db, "studentResults"), {
     entryId,
     shareCode,
     materialId: materialId || "",
@@ -51,8 +52,13 @@ export async function saveStudentResult({
     score,
     correctCount,
     totalQuestions,
+    instructorName: instructorName || "",
+    subject: subject || "",
+    receiptStartedAtMs: receiptStartedAtMs ?? null,
+    receiptFinishedAtMs: receiptFinishedAtMs ?? null,
     finishedAt: serverTimestamp(),
   });
+  return ref.id;
 }
 
 export function subscribeParticipants(callback, onError) {
