@@ -20,3 +20,7 @@ html body .jp49-login-card .jp49-login-bio{background:linear-gradient(125deg,#a0
 .jp49-login-card small{margin-top:8px;font-size:12px;color:#657083}
 .jp49-web-menu{display:none!important}
 @media(max-width:860px){.jp49-web-menu{display:inline-flex!important}}
+
+.jp49-notif-tools{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:6px}
+html body .jp49-notif-tools button{display:inline-flex;align-items:center;gap:5px;font-size:11px!important;padding:6px 8px!important;border-radius:8px!important;background:#fff!important;color:#ba1739!important;border:1px solid #ecd4dc!important;min-height:32px!important}
+html body .jp49-notif-delete{align-self:flex-start;display:grid!important;place-items:center;width:34px!important;height:34px!important;flex:0 0 34px!important;padding:0!important;background:#fff2f4!important;border:1px solid #eedde2!important;color:#b41836!important;border-radius:10px!important}

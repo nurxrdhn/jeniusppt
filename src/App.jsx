@@ -789,6 +789,8 @@ export default function App() {
           onMenu={() => setSidebarOpen((open) => !open)}
           onNavigate={setPage}
           notifications={state.notifications || []}
+          onDeleteNotification={(id)=>setState(old=>({...old,notifications:(old.notifications||[]).filter(n=>n.id!==id)}))}
+          onDeleteAll={async()=>{if(await jeniusConfirm({title:"Hapus semua notifikasi?",message:"Hanya notifikasi yang dihapus. Materi dan data peserta tidak berubah.",confirmLabel:"Hapus semua",danger:true}))setState(old=>({...old,notifications:[]}))}}
           markAllRead={() =>
             setState((old) => ({
               ...old,

@@ -12,6 +12,7 @@ import {
   Plus,
   Search,
   X,
+  Trash2,
 } from "lucide-react";
 export default function Topbar({
   title,
@@ -22,6 +23,8 @@ export default function Topbar({
   onNavigate,
   notifications = [],
   markAllRead,
+  onDeleteNotification,
+  onDeleteAll,
 }) {
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
@@ -66,10 +69,9 @@ export default function Topbar({
                 <X size={17} />
               </button>
             </header>
-            <button className="mark-read" onClick={markAllRead}>
-              <CheckCheck size={15} />
-              Tandai semua dibaca
-            </button>
+            <div className="jp49-notif-tools"><button className="mark-read" onClick={markAllRead}>
+              <CheckCheck size={15} /> Tandai semua dibaca
+            </button>{onDeleteAll&&<button type="button" disabled={!notifications.length} onClick={onDeleteAll}><Trash2 size={15}/> Hapus semua</button>}</div>
             <div>
               {notifications.length ? (
                 notifications.slice(0, 20).map((item) => (
@@ -81,7 +83,7 @@ export default function Topbar({
                       <small>
                         {new Date(item.createdAt).toLocaleString("id-ID")}
                       </small>
-                    </div>
+                    </div>{onDeleteNotification&&<button type="button" className="jp49-notif-delete" aria-label={"Hapus "+item.title} onClick={()=>onDeleteNotification(item.id)}><Trash2 size={16}/></button>}
                   </article>
                 ))
               ) : (
