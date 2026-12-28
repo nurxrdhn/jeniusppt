@@ -72,7 +72,7 @@ const blankMaterial = () => ({
       body: "Mulai mengetik...",
       background: {
         type: "css",
-        value: "#ff641e",
+        value: "#de1527",
       },
     },
   ],
@@ -117,10 +117,7 @@ function loadState() {
 }
 
 export default function App() {
-  const savedTheme = localStorage.getItem("jeniusppt-theme") || "light";
-  document.documentElement.dataset.theme = savedTheme === "device"
-    ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-    : savedTheme;
+  document.documentElement.dataset.theme = "light";
   document.documentElement.dataset.view = "auto";
   if (window.location.pathname.startsWith("/play/")) {
     return <StudentPlayer />;
@@ -144,13 +141,9 @@ export default function App() {
   const [participantMaterialFilter, setParticipantMaterialFilter] =
     useState("");
   const [sidebarOpen, setSidebarOpen] = useState(() => window.innerWidth > 860);
-  const [theme, setTheme] = useState(
-    () => localStorage.getItem("jeniusppt-theme") || "light",
-  );
+  const theme = "light";
   const [viewMode] = useState("auto");
-  const [accent, setAccent] = useState(
-    () => localStorage.getItem("jeniusppt-accent") || "#de1527",
-  );
+  const accent = "#de1527";
   const [cloudReady, setCloudReady] = useState(false);
   const stateRef = useRef(state);
   const skipCloudSave = useRef(false);
@@ -253,16 +246,14 @@ export default function App() {
           : { ...currentState, ...remote.payload, participants: currentState.participants };
         skipCloudSave.current = true;
         setState(incoming);
-        if (remote.payload.settings?.theme) setTheme(remote.payload.settings.theme);
-        if (remote.payload.settings?.accent) setAccent(remote.payload.settings.accent);
         if (typeof remote.payload.settings?.tourEnabled === "boolean")
           setTourEnabled(remote.payload.settings.tourEnabled);
         if (firstCloudSnapshot.current && JSON.stringify(incoming.materials) !== JSON.stringify(remote.payload.materials || [])) {
           saveWorkspace(
             user.uid,
             workspacePayload(incoming, {
-              theme: remote.payload.settings?.theme || theme,
-              accent: remote.payload.settings?.accent || accent,
+              theme: theme,
+              accent: accent,
               tourEnabled: remote.payload.settings?.tourEnabled ?? tourEnabled,
             }),
             deviceId.current,
@@ -808,9 +799,7 @@ export default function App() {
             }))
           }
           theme={theme}
-          onTheme={setTheme}
           accent={accent}
-          onAccent={setAccent}
         />
 
         {page === "subscription" && <SubscriptionPlans user={user} />}

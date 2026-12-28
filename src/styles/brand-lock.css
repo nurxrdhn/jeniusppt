@@ -1,0 +1,4 @@
+/* Fixed application brand; user-authored material colors and status cues remain independent. */
+:root{--fresh-orange:#de1527;--fresh-orange-dark:#a80c24;--fresh-orange-light:#ef7885;--fresh-peach:#fff0f2;--fresh-line:#f0ced5;--fresh-glow:#de152733;--accent:#de1527;--jp-brand:#de1527}
+html[data-theme="light"] .top-profile>div,html[data-theme="light"] .sidebar-user .avatar{background:#de1527!important;color:#fff!important}
+html[data-android-app="1"] :is(.jpa-page,.jph-page) :is(.jpa-tone-blue,.jpa-tone-violet,.jpa-tone-amber,.jpa-tone-teal,.jph-tone-blue,.jph-tone-violet,.jph-tone-amber,.jph-tone-teal){background:#ffe7ec!important;color:#c8153b!important}

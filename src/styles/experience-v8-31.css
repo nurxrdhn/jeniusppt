@@ -7,9 +7,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  border: 1px solid #fed7aa;
+  border: 1px solid #f4c9d1;
   border-radius: 12px;
-  background: #fff7ed;
+  background: #fff5f6;
   color: #7c2d12;
   font-weight: 800;
 }
@@ -17,7 +17,7 @@
   min-width: 92px;
   padding: 7px 10px;
   border-radius: 9px;
-  background: #ea580c;
+  background: #b71330;
   color: #fff;
   text-align: center;
 }
@@ -26,7 +26,7 @@
 html[data-theme="dark"] .quiz-timer-bar {
   border-color: #7c2d12;
   background: #2d211b;
-  color: #fed7aa;
+  color: #f4c9d1;
 }
 .ppt-editor .editor-toolbar:has(+ .desktop-ribbon-content) .design-background-tools {
   flex: 1 1 100%;

@@ -94,7 +94,7 @@
   }
   .builder-mobile-menu button { min-width:0; min-height:42px; padding:6px 8px; display:flex; align-items:center; gap:7px; border:0; border-radius:9px; background:#f5f7f9; color:#344054; font-size:11px; font-weight:800; }
   .builder-mobile-menu button span { flex:0 0 24px; width:24px; height:24px; display:grid; place-items:center; border-radius:7px; background:#e7ebf0; }
-  .builder-mobile-menu button.active { background:#fff0e8; color:#c2410c; }
+  .builder-mobile-menu button.active { background:#fff0e8; color:#ac152b; }
   .builder-mobile-menu button.active span { background:var(--fresh-orange); color:#fff; }
   .builder-top > .primary-button { width:auto !important; min-width:104px !important; min-height:48px !important; padding:0 12px !important; }
 
@@ -313,14 +313,14 @@
 
 /* v8.2 — editor actions, certificate signing, and roomier mobile controls. */
 .slide-strip-scroll > .slide-thumb-card { position:relative; flex:0 0 146px; display:grid; gap:5px; padding:6px; border:1px solid #d0d5dd; border-radius:12px; background:#fff; }
-.slide-strip-scroll > .slide-thumb-card.active { border-color:#ff641e; box-shadow:0 0 0 2px rgba(255,100,30,.14); }
+.slide-strip-scroll > .slide-thumb-card.active { border-color:#de1527; box-shadow:0 0 0 2px rgba(255,100,30,.14); }
 .slide-thumb-select { width:100%; min-width:0; padding:0; border:0; background:transparent; color:#182230; }
 .slide-thumb-select > span { position:absolute; z-index:2; top:10px; left:10px; width:22px; height:22px; display:grid; place-items:center; border-radius:6px; background:#182230; color:#fff; font-size:10px; font-weight:800; }
 .slide-thumb-actions { display:grid; grid-template-columns:1fr 1fr; gap:5px; }
 .slide-thumb-actions button { min-height:32px; display:grid; place-items:center; border:1px solid #d0d5dd; border-radius:8px; background:#f8fafc; color:#344054; }
 .slide-thumb-actions button.danger { border-color:#fecaca; background:#fff1f2; color:#c81e1e; }
 .slide-thumb-actions button:disabled { opacity:.4; cursor:not-allowed; }
-.element-move-handle { position:absolute!important; z-index:11; left:-14px; top:-14px; width:31px!important; height:31px!important; padding:0!important; display:grid!important; place-items:center; border:2px solid #fff!important; border-radius:50%!important; background:#ff641e!important; color:#fff!important; font-size:21px!important; font-weight:700!important; line-height:1!important; cursor:move; touch-action:none; box-shadow:0 5px 12px rgba(15,23,42,.18); }
+.element-move-handle { position:absolute!important; z-index:11; left:-14px; top:-14px; width:31px!important; height:31px!important; padding:0!important; display:grid!important; place-items:center; border:2px solid #fff!important; border-radius:50%!important; background:#de1527!important; color:#fff!important; font-size:21px!important; font-weight:700!important; line-height:1!important; cursor:move; touch-action:none; box-shadow:0 5px 12px rgba(15,23,42,.18); }
 .certificate-assets label,.certificate-assets button { align-items:center; justify-items:center; text-align:center; }
 .certificate-draw-button { display:grid; gap:7px; border:1px solid #d0d5dd; border-radius:13px; background:#fff; color:#344054; }
 .certificate-draw-button span { display:grid; place-items:center; }
@@ -337,13 +337,13 @@
 .signature-pad-backdrop { position:fixed; z-index:10050; inset:0; display:grid; place-items:center; padding:16px; background:rgba(15,23,42,.58); }
 .signature-pad-dialog { width:min(620px,100%); padding:18px; display:grid; gap:12px; border:1px solid #d0d5dd; border-radius:18px; background:#fff; color:#182230; box-shadow:0 24px 64px rgba(15,23,42,.24); }
 .signature-pad-dialog header { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
-.signature-pad-dialog header small { color:#ff641e; font-weight:850; letter-spacing:.08em; }
+.signature-pad-dialog header small { color:#de1527; font-weight:850; letter-spacing:.08em; }
 .signature-pad-dialog header h3 { margin:3px 0 0; }
 .signature-pad-dialog header button { width:38px; height:38px; display:grid; place-items:center; border:0; border-radius:10px; background:#f2f4f7; color:#344054; }
 .signature-pad-dialog canvas { width:100%; height:auto; aspect-ratio:3/1; border:2px dashed #98a2b3; border-radius:12px; background:#fff; touch-action:none; cursor:crosshair; }
 .signature-pad-dialog p { margin:0; color:#667085; font-size:12px; }
 .signature-pad-dialog footer { display:flex; justify-content:flex-end; gap:8px; }
-.signature-pad-dialog footer button { min-height:42px; padding:0 14px; display:inline-flex; align-items:center; justify-content:center; gap:7px; border:0; border-radius:10px; background:#ff641e; color:#fff; font-weight:800; }
+.signature-pad-dialog footer button { min-height:42px; padding:0 14px; display:inline-flex; align-items:center; justify-content:center; gap:7px; border:0; border-radius:10px; background:#de1527; color:#fff; font-weight:800; }
 .signature-pad-dialog footer button.outline { border:1px solid #d0d5dd; background:#fff; color:#344054; }
 
 @media(max-width:760px){
@@ -405,12 +405,12 @@
 .ppt-editor .slide-canvas .movable-text { overflow:visible!important; border:1px dashed rgba(255,255,255,.72); }
 .ppt-editor .slide-canvas .movable-text > .text-box-move,
 .ppt-editor .slide-canvas .movable-text > .text-box-more { position:absolute!important; z-index:24!important; top:-18px!important; width:34px!important; height:34px!important; min-width:34px!important; padding:0!important; display:grid!important; place-items:center!important; border:2px solid #fff!important; border-radius:50%!important; color:#fff!important; box-shadow:0 5px 14px rgba(15,23,42,.22)!important; touch-action:none; }
-.ppt-editor .slide-canvas .movable-text > .text-box-move { left:-18px!important; background:#ff641e!important; font-size:23px!important; line-height:1!important; cursor:move!important; }
+.ppt-editor .slide-canvas .movable-text > .text-box-move { left:-18px!important; background:#de1527!important; font-size:23px!important; line-height:1!important; cursor:move!important; }
 .ppt-editor .slide-canvas .movable-text > .text-box-more { right:-18px!important; left:auto!important; background:#182230!important; }
 .ppt-editor .slide-canvas .movable-text > .text-box-menu { position:absolute!important; z-index:30!important; top:24px!important; right:-18px!important; left:auto!important; width:168px!important; height:auto!important; padding:8px!important; display:grid!important; gap:4px!important; border:1px solid #e1e6ed!important; border-radius:12px!important; background:#fff!important; color:#182230!important; box-shadow:0 16px 34px rgba(15,23,42,.22)!important; }
 .ppt-editor .text-box-menu strong { padding:5px 7px; color:#182230; font-size:11px; }
 .ppt-editor .text-box-menu button { position:static!important; width:100%!important; height:36px!important; min-width:0!important; padding:0 9px!important; display:flex!important; align-items:center!important; justify-content:flex-start!important; gap:8px!important; border:0!important; border-radius:8px!important; background:#fff!important; color:#182230!important; box-shadow:none!important; font-size:12px!important; font-weight:750!important; }
-.ppt-editor .text-box-menu button:hover { background:#fff3eb!important; color:#c2410c!important; }
+.ppt-editor .text-box-menu button:hover { background:#fff2f4!important; color:#ac152b!important; }
 .ppt-editor .text-box-menu button.danger { color:#c81e1e!important; }
 .ppt-editor .free-element { overflow:visible!important; }
 .ppt-editor .element-move-handle { left:-18px!important; top:-18px!important; }
@@ -423,10 +423,10 @@
 .certificate-assets .certificate-frame-button { border:1px solid #ffb48e!important; background:#fff!important; color:#182230!important; box-shadow:none!important; }
 .certificate-assets label:hover,
 .certificate-assets .certificate-draw-button:hover,
-.certificate-assets .certificate-frame-button:hover { border-color:#ff641e!important; background:#fff!important; }
+.certificate-assets .certificate-frame-button:hover { border-color:#de1527!important; background:#fff!important; }
 .certificate-assets label span,
 .certificate-assets .certificate-draw-button span,
-.certificate-assets .certificate-frame-button span { background:#ff641e!important; color:#fff!important; }
+.certificate-assets .certificate-frame-button span { background:#de1527!important; color:#fff!important; }
 .certificate-assets label b,
 .certificate-assets label small,
 .certificate-assets .certificate-draw-button b,

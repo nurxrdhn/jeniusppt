@@ -6,8 +6,8 @@ button, a, input, textarea { -webkit-tap-highlight-color:transparent; }
 .mobile-ribbon-tabs { display:none; }
 .mobile-recovery { min-height:100dvh; padding:24px; display:grid; place-items:center; background:#f8fafc; color:#111827; }
 .mobile-recovery section { width:min(430px,100%); padding:28px; border:1px solid #dbe2ea; border-radius:22px; background:#fff; text-align:center; }
-.mobile-recovery section>span { width:58px; height:58px; margin:auto; display:grid; place-items:center; border-radius:16px; background:#ff6b1a; color:#fff; font-weight:900; font-size:22px; }
-.mobile-recovery button { width:100%; min-height:48px; margin-top:10px; border:0; border-radius:12px; background:#ff6b1a; color:#fff; font-weight:850; }
+.mobile-recovery section>span { width:58px; height:58px; margin:auto; display:grid; place-items:center; border-radius:16px; background:#de1527; color:#fff; font-weight:900; font-size:22px; }
+.mobile-recovery button { width:100%; min-height:48px; margin-top:10px; border:0; border-radius:12px; background:#de1527; color:#fff; font-weight:850; }
 .mobile-recovery button.secondary { background:#e2e8f0; color:#334155; }
 .mobile-recovery small { display:block; margin-top:14px; color:#94a3b8; overflow-wrap:anywhere; }
 
@@ -140,7 +140,7 @@ button, a, input, textarea { -webkit-tap-highlight-color:transparent; }
   .ppt-editor .slide-stage > .mobile-ribbon-tabs > button.active {
     border-bottom-color:var(--fresh-orange) !important;
     background:#fff4ed !important;
-    color:#c2410c !important;
+    color:#ac152b !important;
   }
   .ppt-editor .slide-stage .editor-ribbon-tabs {
     display:flex !important;
@@ -396,7 +396,7 @@ button, a, input, textarea { -webkit-tap-highlight-color:transparent; }
     border-top:0 !important;
     border-bottom-color:var(--fresh-orange) !important;
     background:transparent !important;
-    color:#c2410c !important;
+    color:#ac152b !important;
     box-shadow:none !important;
   }
   .mobile-ribbon-more { position:relative !important; min-width:0 !important; }
@@ -426,7 +426,7 @@ button, a, input, textarea { -webkit-tap-highlight-color:transparent; }
     font-size:12px !important;
     font-weight:800 !important;
   }
-  .mobile-ribbon-menu > button.active { background:#fff0e8 !important; color:#c2410c !important; }
+  .mobile-ribbon-menu > button.active { background:#fff0e8 !important; color:#ac152b !important; }
 
   .ppt-editor .template-ribbon .bg-panel { width:100% !important; min-width:0 !important; padding:10px !important; }
   .ppt-editor .template-ribbon .template-categories {

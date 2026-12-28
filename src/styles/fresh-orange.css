@@ -3,9 +3,9 @@
   --fresh-surface: #fff;
   --fresh-ink: #20242a;
   --fresh-muted: #667085;
-  --fresh-orange: #ff6b1a;
-  --fresh-orange-dark: #d94b08;
-  --fresh-orange-light: #ff9a62;
+  --fresh-orange: #de1527;
+  --fresh-orange-dark: #a80c24;
+  --fresh-orange-light: #ef7885;
   --fresh-peach: #fff0e4;
   --fresh-line: #f2ddd0;
   --fresh-shadow: 0 8px 24px rgba(16, 24, 40, 0.07);
@@ -563,7 +563,7 @@ body {
   color: #634d42;
 }
 .participant-table-row:hover {
-  background: #fffaf6;
+  background: #fff9fa;
 }
 .participant-table-row > span {
   min-width: 0;
@@ -1343,7 +1343,7 @@ body {
   color: #b91c1c;
 }
 .question-analysis-list em.medium {
-  background: #fef3c7;
+  background: #fff0f3;
   color: #a16207;
 }
 .question-analysis-list em.easy {

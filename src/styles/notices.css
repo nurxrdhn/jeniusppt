@@ -65,7 +65,7 @@
   --notice: #dc2626;
 }
 .jp-toast-warning {
-  --notice: #d97706;
+  --notice: #b71330;
 }
 .jp-toast-info {
   --notice: var(--fresh-orange);

@@ -42,3 +42,5 @@ createRoot(document.getElementById("root")).render(
     <AppErrorBoundary><BrandRuntime><App /></BrandRuntime></AppErrorBoundary>
   </React.StrictMode>,
 );
+
+import "./styles/brand-lock.css";

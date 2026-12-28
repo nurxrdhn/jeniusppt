@@ -1,5 +1,5 @@
 :root{
-  --jp-accent:var(--fresh-orange,#ff641e);
+  --jp-accent:var(--fresh-orange,#de1527);
   --jp-ink:#172033;
   --jp-muted:#5e6b7e;
   --jp-line:#dfe5ec;
@@ -64,7 +64,7 @@ input:focus,textarea:focus,.solid-select.open .solid-select-trigger{outline:0!im
 .layer-actions{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .text-layer .layer-actions{grid-template-columns:repeat(3,1fr)}
 .layer-actions button{height:30px;min-width:0;padding:0;display:grid;place-items:center;border:1px solid var(--jp-line);border-radius:8px;background:#f8fafc;color:#475467}
-.layer-actions button:hover{border-color:var(--jp-accent);color:var(--jp-accent);background:#fff3eb}.layer-actions button.danger{color:var(--jp-danger)}.layer-actions button:disabled{opacity:.3}
+.layer-actions button:hover{border-color:var(--jp-accent);color:var(--jp-accent);background:#fff2f4}.layer-actions button.danger{color:var(--jp-danger)}.layer-actions button:disabled{opacity:.3}
 .desktop-layer-wrapper{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--jp-line)}
 
 @media(min-width:761px){

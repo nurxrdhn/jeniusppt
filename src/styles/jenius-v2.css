@@ -54,7 +54,7 @@ button,a.primary-button,a.secondary-button{touch-action:manipulation}
  .jp-topbar-tools .notification-wrap,.jp-topbar-tools .display-controls{width:100%!important;display:block!important}
  .jp-topbar-tools .notification-wrap>.icon-button,.jp-topbar-tools .display-controls>.icon-button{display:flex!important;align-items:center;justify-content:flex-start!important;gap:10px;width:100%!important;height:45px!important;padding:0 13px!important}
  .jp-topbar-tools .notification-wrap>.icon-button::after{content:"Notifikasi";font-size:13px}
- .jp-topbar-tools .display-controls>.icon-button::after{content:"Kustomisasi tampilan";font-size:13px}
+ .jp-topbar-tools .display-controls>.icon-button::after{content:"Pengaturan akun";font-size:13px}
  .jp-topbar-tools .notification-panel{position:static!important;width:100%!important;max-height:300px!important;overflow:auto!important;box-shadow:none!important;margin-top:6px!important}
  .jp-topbar-tools .top-profile{display:none!important}
  .jp-topbar-tools .jp-search-results{position:static!important;width:100%;flex-basis:100%}.jp-topbar-tools .topbar-search:has(.jp-search-results){flex-wrap:wrap;height:auto!important}
