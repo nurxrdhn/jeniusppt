@@ -12,3 +12,6 @@ html[data-android-app="1"] body .android-topbar-heading .android-header-mark{wid
 @media(max-width:350px){html[data-android-app="1"] body .android-topbar .android-icon-btn{width:36px!important;height:38px!important;flex-basis:36px!important}html[data-android-app="1"] body .android-topbar{gap:5px!important;padding-inline:7px!important}html[data-android-app="1"] body .android-topbar-heading>.jp48-brand-line{font-size:10px!important;gap:3px!important}html body .jp48-membership{padding-inline:4px!important;font-size:9px!important}}
 
 .jp48-membership{cursor:default;user-select:none;flex-shrink:0!important}.jp48-brand-line{align-items:center!important}.jp48-brand-name{white-space:nowrap}
+
+/* Free is the default display while account verification is unavailable. */
+html body .jp48-membership.jp-membership-pending{border-style:dashed!important}
