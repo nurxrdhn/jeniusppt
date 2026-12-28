@@ -1706,43 +1706,6 @@ function SettingsPage({
           Simpan Pengaturan
         </button>
       </div>
-      <div className="settings-history">
-        <div className="section-title">
-          <div>
-            <span className="eyebrow">Aktivitas</span>
-            <h2>Riwayat JeniusPPT</h2>
-            <p>Notifikasi dan aktivitas penting akun.</p>
-          </div>
-          <button onClick={() => setNotifications([])}>Hapus Semua</button>
-        </div>
-        <div className="history-list">
-          {notifications.length ? (
-            notifications.map((item) => (
-              <article key={item.id}>
-                <span>{item.icon}</span>
-                <div>
-                  <b>{item.title}</b>
-                  <p>{item.message}</p>
-                  <small>
-                    {new Date(item.createdAt).toLocaleString("id-ID")}
-                  </small>
-                </div>
-                <button
-                  onClick={() =>
-                    setNotifications(
-                      notifications.filter((x) => x.id !== item.id),
-                    )
-                  }
-                >
-                  Hapus
-                </button>
-              </article>
-            ))
-          ) : (
-            <p>Belum ada riwayat.</p>
-          )}
-        </div>
-      </div>
       <div className="tour-settings-card">
         <div><b>Tour Guide Otomatis</b><p>Tampilkan panduan panah untuk pengguna baru. Setelah selesai atau dilewati, tur tidak muncul lagi secara otomatis.</p></div>
         <label className="tour-setting-switch"><input type="checkbox" checked={tourEnabled} onChange={(event) => setTourEnabled(event.target.checked)}/><span>{tourEnabled ? "Aktif" : "Nonaktif"}</span></label>

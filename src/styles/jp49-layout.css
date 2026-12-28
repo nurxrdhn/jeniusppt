@@ -1,0 +1,22 @@
+/* V4.9: independent page styles; no editor/global quiz changes. */
+html[data-android-app="1"] body .android-topbar{height:68px!important;padding:8px 13px!important;gap:8px!important;background:#fff!important}
+html[data-android-app="1"] body .android-topbar-heading.jp49-heading{display:flex!important;flex-direction:row!important;align-items:center!important;gap:9px!important;min-width:0!important;flex:1!important}
+html[data-android-app="1"] body .jp49-heading>.android-header-mark{width:36px!important;height:36px!important;flex:0 0 36px!important;object-fit:contain!important;border-radius:9px!important}
+.jp49-brand-copy{display:flex;flex-direction:column;min-width:0;gap:3px}
+html[data-android-app="1"] body .jp49-brand-copy>.jp48-brand-line{gap:5px!important;font-size:13px!important;line-height:1.2!important;color:#a80b2c!important}
+html[data-android-app="1"] body .jp49-brand-copy>strong{font-size:12px!important;color:#5c626b!important;font-weight:650!important}
+html[data-android-app="1"] body .android-topbar .android-icon-btn{width:42px!important;height:42px!important;flex:0 0 42px!important}
+@media(max-width:350px){html[data-android-app="1"] body .android-topbar{padding:8px 9px!important;gap:5px!important}html[data-android-app="1"] body .jp49-heading>.android-header-mark{width:30px!important;height:30px!important;flex-basis:30px!important}html[data-android-app="1"] body .android-topbar-heading.jp49-heading{gap:5px!important}html[data-android-app="1"] body .jp49-brand-copy>.jp48-brand-line{font-size:11px!important;gap:3px!important}html[data-android-app="1"] body .android-topbar .android-icon-btn{width:37px!important;height:40px!important;flex-basis:37px!important}}
+.jp49-fingerprint{display:inline-block;width:26px;height:26px;flex:0 0 26px;background:currentColor;-webkit-mask:url('/brand/fingerprint.svg') center/contain no-repeat;mask:url('/brand/fingerprint.svg') center/contain no-repeat}
+.jp49-login-fallback{height:100%;min-height:100dvh;display:grid;place-items:center;padding:18px;box-sizing:border-box;background:#fff6f7}
+.jp49-login-card{width:min(100%,420px);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:26px;border:1px solid #f0dce2;background:#fff;box-shadow:0 10px 34px #9d163318;padding:32px 23px 26px;gap:10px}
+.jp49-login-logo{width:62px!important;height:62px!important;object-fit:contain!important;border-radius:14px}
+.jp49-login-brand{font-size:27px;letter-spacing:-.5px;font-weight:850;color:#c31335}
+.jp49-login-card h1{font-size:23px!important;margin:9px 0 0!important;color:#19212f!important}
+.jp49-login-card p{font-size:14px!important;line-height:1.5!important;margin:0 0 17px!important;color:#657083!important}
+html body .jp49-login-card button{display:grid!important;grid-template-columns:24px minmax(0,1fr) 24px;align-items:center;gap:7px!important;width:100%!important;min-height:54px!important;padding:0 12px!important;border-radius:14px!important;font-size:14px!important;font-weight:750!important;line-height:1.3!important}
+html body .jp49-login-card .jp49-google{background:#fff!important;color:#18212f!important;border:1.5px solid #e3a7b5!important}
+html body .jp49-login-card .jp49-login-bio{background:linear-gradient(125deg,#a0002c,#e61f43)!important;color:white!important;border:0!important}
+.jp49-login-card small{margin-top:8px;font-size:12px;color:#657083}
+.jp49-web-menu{display:none!important}
+@media(max-width:860px){.jp49-web-menu{display:inline-flex!important}}

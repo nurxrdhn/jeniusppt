@@ -46,3 +46,5 @@ createRoot(document.getElementById("root")).render(
 import "./styles/brand-lock.css";
 
 import "./styles/score-v48.css";
+
+import "./styles/jp49-layout.css";

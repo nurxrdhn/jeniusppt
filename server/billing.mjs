@@ -12,6 +12,7 @@ export function config(env=process.env){
  const database=env.JENIUS_SUBSCRIPTIONS_DATABASE_URL;
  const create=env.MAPAY_MERCHANT_CREATE_URL;
  const status=env.MAPAY_MERCHANT_STATUS_URL;
+ const recovery=env.MAPAY_MERCHANT_RECOVERY_URL;
  const key=env.MAPAY_MERCHANT_API_KEY;
  const header=env.MAPAY_MERCHANT_AUTH_HEADER||"x-api-key";
  const final=(env.MAPAY_FINAL_STATUS||"SETTLED").toUpperCase();
@@ -19,7 +20,9 @@ export function config(env=process.env){
  try{const a=new URL(create),b=new URL(status.replace("{payment_id}","test"));
   valid=a.protocol==="https:"&&b.protocol==="https:"&&a.origin===b.origin&&!a.username&&!a.password&&!b.username&&!b.password&&status.includes("{payment_id}")&&["x-api-key","authorization"].includes(header.toLowerCase())&&["SETTLED","SUCCESS"].includes(final)&&key?.length>=16&&Boolean(database);
  }catch{}
- return {database,create,status,key,header,final,enabled:mode&&valid};
+ let recoveryUrl=null;
+ if(valid&&recovery){try{const a=new URL(create),b=new URL(recovery.replace("{external_id}","test"));if(b.origin===a.origin&&!b.username&&!b.password&&recovery.includes("{external_id}"))recoveryUrl=recovery}catch{}}
+ return {database,create,status,recovery:recoveryUrl,key,header,final,enabled:mode&&valid};
 }
 const fail=()=>{throw new BillingError("Checkout MAPAY belum dikonfigurasi. Tidak ada pembayaran yang diproses.",503)};
 function serverStatus(raw,final){
@@ -31,6 +34,13 @@ function serverStatus(raw,final){
  if(s==="PENDING")return "PENDING";
  return "REVIEW";
 }
+export function validateQris(qr,amount){
+ if(typeof qr!=="string"||qr.length>1500||!qr.startsWith("000201")||!/^6304[0-9a-f]{4}$/i.test(qr.slice(-8)))return false;
+ let crc=0xffff;for(const byte of Buffer.from(qr.slice(0,-4),"utf8")){crc^=byte<<8;for(let i=0;i<8;i++)crc=((crc&0x8000)?((crc<<1)^0x1021):(crc<<1))&0xffff;}
+ if(crc.toString(16).padStart(4,"0").toUpperCase()!==qr.slice(-4).toUpperCase())return false;
+ const fields=new Map();for(let i=0;i<qr.length;){const tag=qr.slice(i,i+2),size=qr.slice(i+2,i+4);if(!/^\d{2}$/.test(tag)||!/^\d{2}$/.test(size)||fields.has(tag))return false;const len=Number(size),value=qr.slice(i+4,i+4+len);if(value.length!==len)return false;fields.set(tag,value);i+=4+len;}
+ return fields.get("00")==="01"&&fields.get("01")==="12"&&fields.get("53")==="360"&&fields.get("58")==="ID"&&/^\d+(?:\.\d{1,2})?$/.test(fields.get("54")||"")&&Number(fields.get("54"))===Number(amount);
+}
 export function verifyGateway(raw,invoice,settings,{creating=false}={}){
  const p=raw?.data??raw?.payment??raw;
  if(!p||raw?.success===false)throw new BillingError("MAPAY belum memberikan respons pembayaran valid.",502);
@@ -40,7 +50,7 @@ export function verifyGateway(raw,invoice,settings,{creating=false}={}){
  const status=serverStatus(p.status,settings.final);
  const qr=String(p.qris_payload??"");
  const expires=p.expires_at?new Date(p.expires_at):null;
- if(creating&&(!qr.startsWith("000201")||qr.length>1500||!expires||!Number.isFinite(+expires)||+expires<=Date.now()||status!=="PENDING"))throw new BillingError("QRIS belum tersedia atau tidak sesuai. Jangan lakukan pembayaran.",502);
+ if(creating&&(!validateQris(qr,invoice.amount)||!expires||!Number.isFinite(+expires)||+expires<=Date.now()||status!=="PENDING"))throw new BillingError("QRIS belum tersedia atau tidak sesuai. Jangan lakukan pembayaran.",502);
  return {paymentId,status,qr,expires:expires&&Number.isFinite(+expires)?expires.toISOString():null};
 }
 export async function gatewayRequest(settings,url,body,fetcher=fetch){
@@ -99,7 +109,18 @@ export async function syncOrder(uid,id,settings=config()){
  const sql=neon(settings.database);
  const [row]=await sql`SELECT * FROM jenius_invoices WHERE id=${id} AND uid=${uid}`;
  if(!row)throw new BillingError("Invoice tidak ditemukan.",404);
- if(row.applied_at||TERMINAL.has(row.status)||!row.payment_id)return {account:await account(sql,uid),order:publicOrder(row)};
+ if(row.applied_at||TERMINAL.has(row.status))return {account:await account(sql,uid),order:publicOrder(row)};
+ if(!row.payment_id){
+  if(!settings.recovery||row.status!=="REVIEW")return {account:await account(sql,uid),order:publicOrder(row)};
+  const raw=await gatewayRequest(settings,settings.recovery.replace("{external_id}",encodeURIComponent(row.external_id)));
+  const p=raw?.data??raw?.payment??raw;
+  const candidate={...row,payment_id:String(p?.payment_id??p?.id??"")};
+  const verified=verifyGateway(raw,candidate,settings);
+  const qr=verified.qr,canPay=verified.status==="PENDING"&&validateQris(qr,row.amount)&&verified.expires&&Date.parse(verified.expires)>Date.now();
+  // Recovered exact invoice, never create a second charge. Link it first; then verify by its provider ID.
+  await sql`UPDATE jenius_invoices SET payment_id=${verified.paymentId},status='REVIEW',qris_payload=${canPay?qr:null},expires_at=${verified.expires},updated_at=now() WHERE id=${id} AND uid=${uid} AND payment_id IS NULL AND status='REVIEW'`;
+  return syncOrder(uid,id,settings);
+ }
  // Only server-held gateway payment ID is used, never a client-supplied payment ID.
  const raw=await gatewayRequest(settings,settings.status.replace("{payment_id}",encodeURIComponent(row.payment_id)));
  const p=verifyGateway(raw,row,settings);

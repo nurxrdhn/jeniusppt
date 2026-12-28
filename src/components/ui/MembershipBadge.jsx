@@ -3,7 +3,7 @@ import {Crown,Sparkles} from "lucide-react";
 import {auth} from "../../firebase/config";
 import {getPlan} from "../../billing/plans";
 import "../../styles/membership-v48.css";
-export default function MembershipBadge({user,onClick}){
+export default function MembershipBadge({user}){
  const [status,setStatus]=useState(null);
  useEffect(()=>{
   setStatus(null);if(!user?.uid)return;let active=true,inflight=false;
@@ -13,5 +13,5 @@ export default function MembershipBadge({user,onClick}){
   return()=>{active=false;clearInterval(interval);window.removeEventListener("focus",focus);document.removeEventListener("visibilitychange",focus);window.removeEventListener("jp:membership",update)}
  },[user?.uid]);
  const plan=getPlan(status),name=plan?.name||"—";
- return <button type="button" className={"jp48-membership "+(status||"unknown")} aria-label={plan?"Paket akun: "+name:"Status paket belum terverifikasi"} title={plan?name+" · Lihat langganan":"Periksa status langganan"} onClick={onClick}>{status&&status!=="free"&&(status==="plus"?<Sparkles size={11}/>:<Crown size={11}/>)}<span>{name}</span></button>
+ return <span role="status" className={"jp48-membership "+(status||"unknown")} aria-label={plan?"Paket akun: "+name:"Status paket belum terverifikasi"} title={plan?"Paket akun: "+name:"Status paket belum terverifikasi"}>{status&&status!=="free"&&(status==="plus"?<Sparkles size={11}/>:<Crown size={11}/>)}<span>{name}</span></span>
 }

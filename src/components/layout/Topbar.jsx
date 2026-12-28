@@ -34,11 +34,8 @@ export default function Topbar({
   const unread = notifications.filter((item) => !item.read).length;
   return (
     <header className="topbar">
-      <button className="hamburger-button" onClick={onMenu} aria-label="Buka navigasi">
-        <Menu size={21} />
-      </button>
       <div className="topbar-title">
-        <span className="jp-topbar-brand jp48-brand-line"><JeniusMark className="jp-topbar-logo"/><span className="jp48-brand-name">Jenius PPT</span><MembershipBadge user={user} onClick={()=>onNavigate?.("subscription")}/></span>
+        <span className="jp-topbar-brand jp48-brand-line"><JeniusMark className="jp-topbar-logo"/><span className="jp48-brand-name">Jenius PPT</span><MembershipBadge user={user}/></span>
         <h1>{title}</h1>
       </div>
       <button ref={compactTrigger} className="jp-more-button jp-topbar-trigger" type="button" aria-label="Opsi toolbar" aria-expanded={compactOpen} onClick={()=>setCompactOpen(v=>!v)}><MoreVertical size={22}/>{unread>0&&<i className="jp-alert-dot"/>}</button>
@@ -95,6 +92,7 @@ export default function Topbar({
         )}
       </div>
       <div className="display-controls">
+        <button type="button" className="icon-button jp49-web-menu" title="Menu lengkap" aria-label="Menu lengkap" onClick={()=>{setCompactOpen(false);onMenu?.()}}><Menu size={18}/></button>
         <button
           className="icon-button"
           onClick={() => {onNavigate?.("settings");setCompactOpen(false)}}

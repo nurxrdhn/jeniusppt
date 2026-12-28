@@ -1,12 +1,14 @@
 html body .jp48-brand-line{display:flex!important;align-items:center!important;gap:5px!important;min-width:0;max-width:100%;white-space:nowrap!important}
 .jp48-brand-line .jp48-brand-name{font-weight:850;letter-spacing:-.25px;white-space:nowrap;flex:none}
-html body button.jp48-membership{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-height:20px!important;height:auto!important;min-width:0!important;width:auto!important;max-width:100%!important;padding:3px 6px!important;border:1px solid #e8d5db!important;border-radius:7px!important;background:#fff2f4!important;color:#a71432!important;box-shadow:none!important;flex:none;font-family:Georgia,serif!important;font-size:10px!important;font-weight:800!important;font-style:italic!important;line-height:1.2!important;letter-spacing:.2px!important;text-transform:none!important}
-html body button.jp48-membership.plus{background:linear-gradient(125deg,#f0eaff,#e9d9ff)!important;color:#6337ac!important;border-color:#d8bff6!important}
-html body button.jp48-membership.pro{background:linear-gradient(125deg,#fff4bc,#f5de7d)!important;color:#785700!important;border-color:#d4b34d!important}
-html body button.jp48-membership.business{background:linear-gradient(125deg,#cf1c43,#8c0029)!important;color:white!important;border-color:#a61034!important}
-html body button.jp48-membership.unknown{background:#fff!important;color:#777!important;border-color:#e6e0e4!important}
-html body button.jp48-membership:is(.plus,.pro,.business){box-shadow:0 2px 8px #8c214f22!important}
-html body button.jp48-membership svg{flex:none}
+html body .jp48-membership{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-height:20px!important;height:auto!important;min-width:0!important;width:auto!important;max-width:100%!important;padding:3px 6px!important;border:1px solid #e8d5db!important;border-radius:7px!important;background:#fff2f4!important;color:#a71432!important;box-shadow:none!important;flex:none;font-family:Georgia,serif!important;font-size:10px!important;font-weight:800!important;font-style:italic!important;line-height:1.2!important;letter-spacing:.2px!important;text-transform:none!important}
+html body .jp48-membership.plus{background:linear-gradient(125deg,#f0eaff,#e9d9ff)!important;color:#6337ac!important;border-color:#d8bff6!important}
+html body .jp48-membership.pro{background:linear-gradient(125deg,#fff4bc,#f5de7d)!important;color:#785700!important;border-color:#d4b34d!important}
+html body .jp48-membership.business{background:linear-gradient(125deg,#cf1c43,#8c0029)!important;color:white!important;border-color:#a61034!important}
+html body .jp48-membership.unknown{background:#fff!important;color:#777!important;border-color:#e6e0e4!important}
+html body .jp48-membership:is(.plus,.pro,.business){box-shadow:0 2px 8px #8c214f22!important}
+html body .jp48-membership svg{flex:none}
 html[data-android-app="1"] body .android-topbar-heading>.jp48-brand-line{gap:4px!important;font-size:11px!important;max-width:100%}
 html[data-android-app="1"] body .android-topbar-heading .android-header-mark{width:17px!important;height:17px!important;flex:0 0 17px!important}
-@media(max-width:350px){html[data-android-app="1"] body .android-topbar .android-icon-btn{width:36px!important;height:38px!important;flex-basis:36px!important}html[data-android-app="1"] body .android-topbar{gap:5px!important;padding-inline:7px!important}html[data-android-app="1"] body .android-topbar-heading>.jp48-brand-line{font-size:10px!important;gap:3px!important}html body button.jp48-membership{padding-inline:4px!important;font-size:9px!important}}
+@media(max-width:350px){html[data-android-app="1"] body .android-topbar .android-icon-btn{width:36px!important;height:38px!important;flex-basis:36px!important}html[data-android-app="1"] body .android-topbar{gap:5px!important;padding-inline:7px!important}html[data-android-app="1"] body .android-topbar-heading>.jp48-brand-line{font-size:10px!important;gap:3px!important}html body .jp48-membership{padding-inline:4px!important;font-size:9px!important}}
+
+.jp48-membership{cursor:default;user-select:none;flex-shrink:0!important}.jp48-brand-line{align-items:center!important}.jp48-brand-name{white-space:nowrap}
