@@ -1,3 +1,4 @@
+import {scoreThresholds} from "../../utils/scoreBand";
 import { useState } from "react";
 import { Eye, Share2 } from "lucide-react";
 import PPTEditor from "../editor/PPTEditor";
@@ -177,6 +178,56 @@ export default function MaterialBuilder({
                 }
               />
             </label>
+            <label>
+              <span>KKM / Nilai minimum</span>
+              <input type="number" min="0" max="100" value={scoreThresholds(material).kkm} onChange={e=>{const kkm=Math.min(100,Math.max(0,Number(e.target.value)));updateMaterial(material.id,{passingScore:kkm,...(material.middleScore!=null?{middleScore:Math.min(Number(material.middleScore),kkm)}:{})})}}/>
+              <small>Sertifikat (jika aktif) tetap diberikan untuk nilai ≥ KKM.</small>
+            </label>
+            <label>
+              <span>Batas bawah warna kuning</span>
+              <input type="number" min="0" max={scoreThresholds(material).kkm} value={scoreThresholds(material).middle} onChange={e=>updateMaterial(material.id,{middleScore:Math.min(scoreThresholds(material).kkm,Math.max(0,Number(e.target.value)))})}/>
+              <small>Hijau: di atas KKM. Kuning: dari batas ini sampai KKM. Merah: di bawah batas kuning.</small>
+            </label>
+                <label>
+                  <span>Pesan Nilai di Atas Minimum</span>
+                  <input
+                    value={
+                      material.successMessage ||
+                      "Lulus dengan hasil sangat baik"
+                    }
+                    onChange={(e) =>
+                      updateMaterial(material.id, {
+                        successMessage: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  <span>Pesan Nilai Pas Minimum</span>
+                  <input
+                    value={
+                      material.equalMessage || "Lulus sesuai nilai minimum"
+                    }
+                    onChange={(e) =>
+                      updateMaterial(material.id, {
+                        equalMessage: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+                <label>
+                  <span>Pesan Nilai di Bawah Minimum</span>
+                  <input
+                    value={
+                      material.failMessage || "Belum memenuhi nilai minimum"
+                    }
+                    onChange={(e) =>
+                      updateMaterial(material.id, {
+                        failMessage: e.target.value,
+                      })
+                    }
+                  />
+                </label>
             <label className="toggle-setting">
               <input
                 type="checkbox"
@@ -191,20 +242,6 @@ export default function MaterialBuilder({
             </label>
             {material.certificateEnabled && (
               <>
-                <label>
-                  <span>Nilai Minimum Sertifikat</span>
-                  <input
-                    type="number"
-                    min="0"
-                    max="100"
-                    value={material.passingScore ?? 75}
-                    onChange={(e) =>
-                      updateMaterial(material.id, {
-                        passingScore: Number(e.target.value),
-                      })
-                    }
-                  />
-                </label>
                 <label>
                   <span>Judul Sertifikat</span>
                   <input
@@ -262,46 +299,6 @@ export default function MaterialBuilder({
                     onChange={(e) =>
                       updateMaterial(material.id, {
                         certificateColor: e.target.value,
-                      })
-                    }
-                  />
-                </label>
-                <label>
-                  <span>Pesan Nilai di Atas Minimum</span>
-                  <input
-                    value={
-                      material.successMessage ||
-                      "Lulus dengan hasil sangat baik"
-                    }
-                    onChange={(e) =>
-                      updateMaterial(material.id, {
-                        successMessage: e.target.value,
-                      })
-                    }
-                  />
-                </label>
-                <label>
-                  <span>Pesan Nilai Pas Minimum</span>
-                  <input
-                    value={
-                      material.equalMessage || "Lulus sesuai nilai minimum"
-                    }
-                    onChange={(e) =>
-                      updateMaterial(material.id, {
-                        equalMessage: e.target.value,
-                      })
-                    }
-                  />
-                </label>
-                <label>
-                  <span>Pesan Nilai di Bawah Minimum</span>
-                  <input
-                    value={
-                      material.failMessage || "Belum memenuhi nilai minimum"
-                    }
-                    onChange={(e) =>
-                      updateMaterial(material.id, {
-                        failMessage: e.target.value,
                       })
                     }
                   />

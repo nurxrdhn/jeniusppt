@@ -121,21 +121,24 @@ export const FONT_OPTIONS = [
   "Urbanist",
 ];
 
-export function loadWebFont(name) {
-  if (
-    !name ||
-    document.querySelector(`link[data-jenius-font="${CSS.escape(name)}"]`)
-  )
-    return;
-  const link = document.createElement("link");
-  link.rel = "stylesheet";
-  link.dataset.jeniusFont = name;
-  link.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(name).replace(/%20/g, "+")}:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400;1,700&display=swap`;
-  document.head.appendChild(link);
+const bundledFontNames=new Set([]);
+const systemNames=new Set(FONT_OPTIONS.slice(0,26));
+export function fontFallback(name="Arial"){
+ if(/consolas|courier|mono|code|console|inconsolata/i.test(name))return "monospace";
+ if(/caveat|script|hand|comic|cursive|lobster|pacifico|flower|kalam|marker|sacramento|amatic|shadows|great vibes/i.test(name))return "cursive";
+ if(/serif|roman|georgia|cambria|constantia|palatino|merriweather|playfair|lora|garamond|baskerville|domine|slab|crimson|fatface/i.test(name)&&!/sans/i.test(name))return "serif";
+ return "sans-serif";
 }
-
+export function fontStack(name="Arial"){return `"${name}",${fontFallback(name)}`}
+export function loadWebFont(name) {
+ if(!name||bundledFontNames.has(name)||systemNames.has(name)||document.querySelector(`link[data-jenius-font="${CSS.escape(name)}"]`))return;
+ const link=document.createElement("link");link.rel="stylesheet";link.dataset.jeniusFont=name;
+ link.href=`https://fonts.googleapis.com/css2?family=${encodeURIComponent(name).replace(/%20/g,"+")}&display=swap`;
+ document.head.appendChild(link);
+}
+export function isBundledFont(name){return bundledFontNames.has(name)}
 export function textStyle(style = {}, fallbackColor = "#ffffff") {
-  const resolvedFont = `"${style.fontFamily || "Arial"}",sans-serif`;
+  const resolvedFont = fontStack(style.fontFamily || "Arial");
   const resolvedColor = style.gradientEnabled
     ? "transparent"
     : style.color || fallbackColor;

@@ -1,0 +1,4 @@
+html body .solid-select-menu .jp48-font-option{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(84px,auto);align-items:center;gap:8px;width:100%;min-width:0;text-align:left}
+.jp48-font-name{font-family:Arial,sans-serif!important;font-size:11px!important;line-height:1.3;overflow-wrap:anywhere}.jp48-font-name small{font-size:9px;font-weight:400;color:#88767c}
+html body .solid-select-menu .jp48-font-example{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;font-size:23px!important;font-weight:400!important;line-height:1.4!important;color:#25212a!important;text-align:right}
+html body .solid-select-menu button:has(.jp48-font-option){min-height:52px!important}

@@ -1,3 +1,4 @@
+import MembershipBadge from "../ui/MembershipBadge";
 import React from "react";
 import {motion,useReducedMotion} from "motion/react";
 import JeniusMark from "../ui/JeniusMark";
@@ -37,7 +38,7 @@ export default function Topbar({
         <Menu size={21} />
       </button>
       <div className="topbar-title">
-        <span className="jp-topbar-brand"><JeniusMark className="jp-topbar-logo"/> JeniusPPT</span>
+        <span className="jp-topbar-brand jp48-brand-line"><JeniusMark className="jp-topbar-logo"/><span className="jp48-brand-name">Jenius PPT</span><MembershipBadge user={user} onClick={()=>onNavigate?.("subscription")}/></span>
         <h1>{title}</h1>
       </div>
       <button ref={compactTrigger} className="jp-more-button jp-topbar-trigger" type="button" aria-label="Opsi toolbar" aria-expanded={compactOpen} onClick={()=>setCompactOpen(v=>!v)}><MoreVertical size={22}/>{unread>0&&<i className="jp-alert-dot"/>}</button>

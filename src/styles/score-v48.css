@@ -1,0 +1,23 @@
+/* Scores and quiz answer semantics are independent of the red/white brand. */
+html body .student-box.jp48-result{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:13px!important;text-align:center!important;padding:clamp(15px,3vw,28px)!important}
+html body .student-box.jp48-result .jp48-score-summary{display:grid;justify-items:center;gap:8px;padding:13px 10px 15px;margin:0;background:var(--grade-bg);border:1px solid color-mix(in srgb,var(--grade-solid) 24%,white);border-radius:18px;color:var(--grade-fg)}
+html body .student-box.jp48-result .score-clean{display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;width:128px!important;height:128px!important;max-width:100%!important;background:var(--grade-solid)!important;color:#fff!important;border:5px solid #ffffff90!important;border-radius:50%!important;margin:0 auto!important;box-shadow:0 5px 20px #15232914!important;line-height:1!important}
+html body .student-box.jp48-result[data-grade="middle"] .score-clean{color:#593e00!important}
+html body .student-box.jp48-result .score-clean strong{font-size:54px!important;line-height:1!important;font-weight:850!important;color:inherit!important;letter-spacing:-2px}
+html body .student-box.jp48-result .score-clean small{font-size:13px!important;color:inherit!important;font-weight:650!important}
+html body .student-box.jp48-result .jp48-score-label{color:var(--grade-fg)!important;font-size:17px;font-weight:800}
+html body .student-box.jp48-result .jp48-score-summary>small{font-size:12px!important;color:var(--grade-fg)!important}
+html body .student-box.jp48-result .jp48-grade-message{background:var(--grade-bg)!important;color:var(--grade-fg)!important;border-color:var(--grade-solid)!important;padding:11px!important;border-radius:11px!important;font-weight:700!important}
+html body .student-box.jp48-result .jp46-receipt{width:100%!important;box-sizing:border-box!important}
+html body .jp46-lesson .quiz-options-clean.jp48-pg button:nth-child(1):not(.right):not(.wrong) b{background:#fee2e2!important;color:#b91c1c!important}
+html body .jp46-lesson .quiz-options-clean.jp48-pg button:nth-child(2):not(.right):not(.wrong) b{background:#dbeafe!important;color:#1d4ed8!important}
+html body .jp46-lesson .quiz-options-clean.jp48-pg button:nth-child(3):not(.right):not(.wrong) b{background:#fef3c7!important;color:#855700!important}
+html body .jp46-lesson .quiz-options-clean.jp48-pg button:nth-child(4):not(.right):not(.wrong) b{background:#dcfce7!important;color:#15803d!important}
+html body .jp46-lesson .quiz-options-clean.jp48-tf button:nth-child(1):not(.right):not(.wrong) b,html body .jp46-lesson .quiz-options-clean button.right b{background:#dcfce7!important;color:#15803d!important}
+html body .jp46-lesson .quiz-options-clean.jp48-tf button:nth-child(2):not(.right):not(.wrong) b,html body .jp46-lesson .quiz-options-clean button.wrong b{background:#fee2e2!important;color:#b91c1c!important}
+html[data-android-app="1"] body .jp46-quiz-editor .quiz-canvas .answer-grid>button:nth-child(1),html[data-android-app="1"] body .jp46-quiz-editor .quiz-canvas .tf-grid>button:nth-child(2){background:#fee2e2!important;border-color:#f0a1a5!important;color:#991b1b!important}
+html[data-android-app="1"] body .jp46-quiz-editor .quiz-canvas .answer-grid>button:nth-child(2){background:#dbeafe!important;border-color:#a5c4f8!important;color:#1d4ed8!important}
+html[data-android-app="1"] body .jp46-quiz-editor .quiz-canvas .answer-grid>button:nth-child(3){background:#fef3c7!important;border-color:#e6ca72!important;color:#805900!important}
+html[data-android-app="1"] body .jp46-quiz-editor .quiz-canvas .answer-grid>button:nth-child(4),html[data-android-app="1"] body .jp46-quiz-editor .quiz-canvas .tf-grid>button:nth-child(1){background:#dcfce7!important;border-color:#9ad9af!important;color:#166534!important}
+html[data-android-app="1"] body .jp46-quiz-editor .quiz-canvas :is(.answer-grid,.tf-grid)>button.selected{outline:2px solid #15803d!important;outline-offset:1px!important}
+html[data-android-app="1"] body .jp46-quiz-editor .quiz-canvas .answer-grid>button>b{color:inherit!important;background:#ffffffb0!important}

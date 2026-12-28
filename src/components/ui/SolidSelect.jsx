@@ -1,7 +1,7 @@
 import React, { Children, isValidElement, useEffect, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 
-export default function SolidSelect({ children, value, onChange, onOpen, className = "", disabled, name, required, "aria-label": ariaLabel, ...props }) {
+export default function SolidSelect({ children, value, onChange, onOpen, renderOption, className = "", disabled, name, required, "aria-label": ariaLabel, ...props }) {
   const [open, setOpen] = useState(false);
   const [internalValue, setInternalValue] = useState("");
   const root = useRef(null);
@@ -44,7 +44,7 @@ export default function SolidSelect({ children, value, onChange, onOpen, classNa
             <React.Fragment key={`${item.value}-${index}`}>
               {item.group && options[index - 1]?.group !== item.group && <small>{item.group}</small>}
               <button type="button" role="option" aria-selected={String(item.value) === String(currentValue)} disabled={item.disabled} onClick={() => choose(item)}>
-                <span style={item.style}>{item.label}</span>{String(item.value) === String(currentValue) && <Check size={16} />}
+                {renderOption ? renderOption(item) : <span style={item.style}>{item.label}</span>}{String(item.value) === String(currentValue) && <Check size={16} />}
               </button>
             </React.Fragment>
           ))}

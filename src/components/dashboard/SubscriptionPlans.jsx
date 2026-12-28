@@ -12,6 +12,7 @@ async function request(body){
  const res=await fetch("/api/subscription",{method:body?"POST":"GET",headers:{Authorization:"Bearer "+token,...(body?{"Content-Type":"application/json"}:{})},...(body?{body:JSON.stringify(body)}:{}),cache:"no-store",signal:AbortSignal.timeout(18000)});
  const data=await res.json().catch(()=>({}));
  if(!res.ok)throw new Error(data.error||"Layanan langganan belum dapat dihubungi.");
+ if(data.account&&auth.currentUser)window.dispatchEvent(new CustomEvent("jp:membership",{detail:{uid:auth.currentUser.uid,account:data.account}}));
  return data;
 }
 const dateLabel=x=>x?new Date(x).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):"—";

@@ -1,3 +1,4 @@
+import FontPreview from "../ui/FontPreview";
 import {
   AlignCenter,
   AlignJustify,
@@ -26,7 +27,7 @@ export default function TextToolbar({
   function loadFontPreviews() {
     if (fontPreviewsLoaded.current) return;
     fontPreviewsLoaded.current = true;
-    FONT_OPTIONS.forEach((font) => loadWebFont(font));
+    // Individual visible rows load their own face lazily.
   }
   return (
     <section className="word-toolbar">
@@ -39,6 +40,7 @@ export default function TextToolbar({
         <SolidSelect
           className="font-select"
           onOpen={loadFontPreviews}
+          renderOption={item=><FontPreview name={String(item.value)}/>}
           value={style.fontFamily || "Arial"}
           onChange={(e) => {
             loadWebFont(e.target.value);

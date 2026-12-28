@@ -1,3 +1,5 @@
+import {scoreBand} from "../../utils/scoreBand";
+import "../../styles/score-v48.css";
 import { useEffect, useRef, useState } from "react";
 import { getPublishedMaterialFresh } from "../../services/materialService";
 import { deadlineMs, startMs, dateText } from "../../utils/studentTiming";
@@ -172,7 +174,8 @@ export default function StudentPlayer({previewMaterial=null,previewTarget=null}=
   const score = questions.length
     ? Math.round((correctCount / questions.length) * 100)
     : 0;
-  const passingScore = material.passingScore ?? 75;
+  const grade = scoreBand(score,material);
+  const passingScore = grade.kkm;
   const resultMessage =
     score > passingScore
       ? material.successMessage || "Lulus dengan hasil sangat baik"
@@ -523,7 +526,7 @@ export default function StudentPlayer({previewMaterial=null,previewTarget=null}=
           </div>
           <h1>{currentQuiz?.question}</h1>
 
-          <div className="quiz-options-clean">
+          <div className={"quiz-options-clean "+(isTrueFalse?"jp48-tf":"jp48-pg")}>
             {options.map((opt, i) => {
               const correctAnswer = normalizeAnswer(currentQuiz);
               const isCorrect = i === correctAnswer;
@@ -586,20 +589,18 @@ export default function StudentPlayer({previewMaterial=null,previewTarget=null}=
 
   return (
     <main className={mobileClass} style={mobileStyle}>
-      <section className="student-box center jp46-frame jp46-result-frame">
+      <section className="student-box center jp46-frame jp46-result-frame jp48-result" data-grade={grade.band} style={{"--grade-fg":grade.fg,"--grade-bg":grade.bg,"--grade-solid":grade.solid}}>
         <h1>Skor Kamu</h1>
         {resultBusy&&<p>Memverifikasi dan menyimpan hasil…</p>}
         {resultError&&<div className="error-box">{resultError}<button onClick={()=>{setRetryResult(n=>n+1)}}>Coba simpan lagi</button></div>}
         {resultSaved&&<p>Hasil berhasil tersimpan.</p>}{preview&&<p>Preview hasil — tidak disimpan.</p>}
-        <div className="score-clean">{score}</div>
+        <div className="jp48-score-summary"><div className="score-clean"><strong>{score}</strong><small> / 100</small></div><span className="jp48-score-label">{grade.text}</span><small>KKM {grade.kkm} · Batas kuning {grade.middle}</small></div>
         <p>
           {correctCount} benar dari {questions.length} soal
         </p>
         <p
           className={
-            score >= passingScore
-              ? "result-message success"
-              : "result-message fail"
+            "result-message jp48-grade-message"
           }
         >
           {resultMessage}
